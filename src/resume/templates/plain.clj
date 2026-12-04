@@ -50,7 +50,7 @@
    (map #(role cv? %) roles)
    (when note [:p.note note])])
 
-(defn- projects [{:keys [title items note]}]
+(defn- projects [{:keys [title items]}]
   [:section
    [:h2 title]
    [:ul.projects
@@ -59,8 +59,7 @@
        (if link
          [:a {:href link} [:strong (:name item)]]
          [:strong (:name item)])
-       " - " text])]
-   (when note [:p.note note])])
+       " - " text])]])
 
 (defn- education [{:keys [title content training]}]
   [:section

@@ -35,7 +35,7 @@
 (defn- projects
   "Render the projects section."
   [{:keys [projects]}]
-  (let [{:keys [title items note]} projects]
+  (let [{:keys [title items]} projects]
     [:div.projects
      [:h2 title]
      [:ul.projects
@@ -49,8 +49,7 @@
            [:div.thread-decor-h]]
           [:div.description
            [:div.thread-decor-v]
-           [:div.text text]]]])
-      [:li.note [:p note]]]]))
+           [:div.text text]]]])]]))
 
 (defn- education
   "Render the education section: degrees first, then training."

@@ -46,6 +46,12 @@
     (testing file
       (is (not (str/includes? content "hidden-label"))))))
 
+(deftest projects-heading-test
+  (testing "Selected Projects says the list is partial; no note repeats it"
+    (doseq [[file content] outputs]
+      (testing file
+        (is (not (str/includes? content "comprehensive list")))))))
+
 (deftest pdf-picker-test
   (let [index (get outputs "index.html")]
     (testing "the PDF icon opens a picker of both documents"

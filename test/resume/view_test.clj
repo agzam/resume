@@ -18,7 +18,6 @@
                     {:company "Older Co" :position "Developer" :start "2011" :end "2011"
                      :highlights [{:text "oldest detail"}]}]}
    :projects {:title "Projects"
-              :note "more on GitHub"
               :content [{:name "Tool" :description "long text" :brief "short text"}
                         {:name "Toy" :description "cv text"}]}
    :education {:title "Education"}})
@@ -41,8 +40,7 @@
       (is (empty? (:highlights old))))
     (is (= ["Clojure"] (-> skills first :items)))
     (is (= [["Tool" "short text"]] (map (juxt :name :text) (:items projects))))
-    (is (nil? (:note work)))
-    (is (nil? (:note projects)))))
+    (is (nil? (:note work)))))
 
 (deftest cv-view-test
   (let [{:keys [skills work projects]} (view/view data :cv)
@@ -54,5 +52,4 @@
     (is (= ["Languages" "Testing"] (map :name skills)))
     (is (= [["Tool" "long text"] ["Toy" "cv text"]]
            (map (juxt :name :text) (:items projects))))
-    (is (= "Jobs before 2009 are not listed." (:note work)))
-    (is (= "more on GitHub" (:note projects)))))
+    (is (= "Jobs before 2009 are not listed." (:note work)))))

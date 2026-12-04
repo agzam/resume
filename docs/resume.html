@@ -91,6 +91,12 @@ li {
   break-inside: avoid;
 }
 
+/* Education, the last section, is short: carry the last two projects
+   onto its page so it never lands on a page alone. */
+.projects li:nth-last-child(-n+2), section:last-of-type {
+  break-before: avoid;
+}
+
 .role-head .where {
   color: #444;
   font-weight: normal;
@@ -116,11 +122,11 @@ li {
 }
 
 .cv {
-  line-height: 1.38;
+  line-height: 1.33;
 }
 
 .cv .role {
-  margin-top: 9pt;
+  margin-top: 8pt;
 }
 
 .resume {

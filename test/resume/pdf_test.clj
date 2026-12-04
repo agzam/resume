@@ -47,6 +47,12 @@
                             [(:title projects) (:title education)])]
           (is (nil? (first-missing text parts)))
           (is (not (re-find #"company address:|role:|keywords:" text))))))
+    (testing "Education never sits alone on the CV's last page"
+      (let [cv (str (fs/path dir "cv.pdf"))
+            n (str (pdf/page-count cv))
+            last-page (:out (p/shell {:out :string} "pdftotext" "-f" n "-l" n cv "-"))]
+        (is (str/includes? last-page "Education"))
+        (is (some #(str/includes? last-page (:name %)) (-> data :projects :content)))))
     (testing "every PDF the web page links to is built"
       (let [hrefs (->> (slurp (str (fs/path dir "index.html")))
                        (re-seq #"href=\"([^\"]+\.pdf)\"")

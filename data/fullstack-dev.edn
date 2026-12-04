@@ -246,7 +246,6 @@
 
  :projects
  {:title "Selected Projects"
-  :note "brief selection, not a comprehensive list - rest is on github.com/agzam"
   :content
   [{:name "Spacehammer"
     :link "https://github.com/agzam/spacehammer"

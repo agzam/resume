@@ -46,6 +46,5 @@
                      (mapv cv-role (:content work))
                      (vec (keep resume-role (:content work))))}
      :projects {:title (:title projects)
-                :note (when cv? (:note projects))
                 :items (project-items projects cv?)}
      :education education}))
