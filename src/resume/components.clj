@@ -1,7 +1,8 @@
 (ns resume.components
   "Hiccup components of the two-column web page."
   (:require [clojure.java.io :as io]
-            [clojure.string :as str]))
+            [clojure.string :as str]
+            [resume.squint :as squint]))
 
 (defn- links-block
   "Render profile links (email, github, linkedin, etc.)."
@@ -24,9 +25,10 @@
     [:li [:a {:href "cv.pdf"} "Full CV"]]]])
 
 (defn pdf-picker-script
-  "Return the script that closes the PDF picker the way a menu closes."
+  "Return the picker's ClojureScript, compiled by Squint, as an inline module."
   []
-  [:script (slurp (io/resource "resume/pdf-picker.js"))])
+  [:script {:type "module"}
+   (squint/compile-string (slurp (io/resource "resume/pdf_picker.cljs")))])
 
 (defn header
   "Render the page header with name, headline, and profile links."

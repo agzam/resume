@@ -54,8 +54,14 @@
                            "<a href=\"resume.pdf\">Resume</a>"
                            "<a href=\"cv.pdf\">Full CV</a>"
                            "</details>"])))
-    (testing "the script that closes the picker follows it, unescaped"
-      (is (ordered? index ["</details>" "<script>" "(event) =>" "</script>"])))))
+    (testing "the compiled script that closes the picker follows it, unescaped"
+      (is (ordered? index ["</details>" "<script type=\"module\">"
+                           "document.addEventListener(\"click\"" "== null"
+                           "document.addEventListener(\"keydown\"" "\"Escape\" === "
+                           "</script>"])))
+    (testing "the compiled script needs no module from outside the page"
+      (let [script (second (re-find #"(?s)<script type=\"module\">(.*?)</script>" index))]
+        (is (not (re-find #"\b(import|export)\b" script)))))))
 
 (deftest plain-pages-test
   (let [resume (get outputs "resume.html")

@@ -8,7 +8,7 @@
          :task (do (require '[resume.server])
                    ((resolve 'resume.server/start!))
                    (deref (promise)))}
-  test {:doc "Run the tests; the PDF tests need a Chromium-family browser and poppler"
+  test {:doc "Run the tests; they need Node (npx) for Squint, and a Chromium-family browser and poppler for the PDFs"
         :extra-paths ["test"]
         :task (let [nss '[resume.view-test resume.render-test resume.pdf-test]]
                 (apply require 'clojure.test nss)
