@@ -14,14 +14,14 @@ Zipcode: 75068
 Full-stack generalist, 20+ years of shipping production software: Clojure/JVM and Python services, Clojurescript/React front ends, AWS and Kubernetes. Currently building data-integration pipelines at Qlik and LLM agent tooling (13 MCP servers, autonomous review and test workflows). Domains: cybersecurity, fintech, data integration, genomics, video.
 
 # Skills:
-Languages: Clojure, Clojurescript, Javascript, Typescript, Python, Java, C#, F#, SQL, Lua, Fennel, Bash, Zsh, Common Lisp, Emacs Lisp, Janet
-AI tooling: Claude, Claude Code, GitHub Copilot, Ollama, Whisper, MCP servers with context-enrichment embeddings, autonomous agent pipelines
-Front end: React, re-frame, Angular, Next.js, HTML5, CSS, SASS, LESS, Stylus, Tailwind, MUI, Bootstrap, CSS transitions and animations, D3.js, C3.js, Vega-Lite, Web APIs: DOM, Web Animations, Notifications, Canvas, Web Storage, WebSockets, Geolocation, WebRTC, History, Clipboard
-Back end and data: PostgreSQL, MySQL, Elasticsearch, Couchbase, CockroachDB, XTDB, Kafka, RabbitMQ, Redis, MinIO, REST, GraphQL
-Cloud and delivery: AWS: S3, SQS, DynamoDB, EC2, ECS, EKS, Lambda, Kubernetes, Docker, Terraform, GitHub Actions, CircleCI, Jenkins, Concourse, Prometheus, Grafana
-Architecture: Microservices, Polylith, SOA, Serverless, n-tier, MVC, MVVM, DDD, CQRS, Event Sourcing, Rate Limiting, Caching
-Testing: Playwright, Cypress, Jest, Karma, Mocha, Chai, Jasmine, Nightwatch, Puppeteer, Selenium, test.check for generative, simulation, concurrent and end-to-end testing
-Operating systems: Linux: Arch, Ubuntu, Debian, Fedora, shells and command-line utilities, QEMU/KVM, VirtualBox, WSL, Windows: PowerShell, .NET, IIS, WPF, Active Directory, macOS: OSA/JXA, Hammerspoon
+Languages: Clojure(script), JS/TS, Python, Java, F#, SQL, Lua/Fennel, Bash/Zsh, CL, Elisp
+AI tooling: Claude Code, ECA, GitHub Copilot, MCPs, multi-agent orchestration: subagents, handoffs, autonomous agents, context engineering, agent memory, RAG over custom embeddings, agent guardrails, local models: Ollama, Whisper
+Front end: React, re-frame, Next.js, Tailwind, CSS, D3.js, Vega-Lite
+Back end and data: PostgreSQL, MySQL, Elasticsearch, CockroachDB, XTDB, Kafka, RabbitMQ, Redis, GraphQL
+Cloud and delivery: AWS: S3, SQS, DynamoDB, EC2, ECS, EKS, Lambda, Kubernetes, Docker, Terraform, GitHub Actions, CircleCI, Prometheus, Grafana
+Architecture: Microservices, event-driven systems, DDD, CQRS and event sourcing, Polylith
+Testing: Playwright, Cypress, Jest, generative, simulation, concurrent and end-to-end testing
+Operating systems: Linux, macOS automation: Hammerspoon, JXA, QEMU/KVM
 
 # Work history:
 ---
@@ -155,7 +155,7 @@ Jobs before 2009 are not listed. Earlier projects include a system for an air ca
 
 # Projects:
 - Spacehammer: Modal keyboard toolkit for macOS, built on Hammerspoon and Fennel. 651 GitHub stars. https://github.com/agzam/spacehammer
-- LLM agent harness: 13 MCP servers (Emacs eval, browser automation, Kubernetes, Kitty, Slack, Splunk, org-roam notes with semantic search over custom embeddings) and 12 skills, plus a setup script that propagates the configuration to Claude Code, ECA, Claude Desktop and gptel. Private repository.
+- LLM agent harness: 13 MCP servers (Emacs eval, browser automation, Kubernetes, Kitty, Slack, Splunk, org-roam notes with semantic search over custom embeddings) and 12 skills, among them handoffs between agent sessions; an autopilot that drafts an investigation for each new ticket; a searchable corpus of 200+ investigation specs that serves as long-term agent memory; command guardrails as hooks. One setup script propagates it all to Claude Code, ECA, Claude Desktop and gptel. Private repository.
 - mw-thesaurus.el: Merriam-Webster thesaurus client for Emacs. 116 GitHub stars. https://github.com/agzam/mw-thesaurus.el
 - browser-hist.el: Browser history search for Emacs, a base for automating tasks such as retrieving every URL from a page. 56 GitHub stars. https://github.com/agzam/browser-hist.el
 - mxp - Emacs Piper: Shell script for piping in and out of Emacs buffers. 40 GitHub stars. https://github.com/agzam/mxp

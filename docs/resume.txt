@@ -14,10 +14,10 @@ Zipcode: 75068
 Full-stack generalist, 20+ years of shipping production software: Clojure/JVM and Python services, Clojurescript/React front ends, AWS and Kubernetes. Currently building data-integration pipelines at Qlik and LLM agent tooling (13 MCP servers, autonomous review and test workflows). Domains: cybersecurity, fintech, data integration, genomics, video.
 
 # Skills:
-Languages: Clojure, Clojurescript, Python, Typescript, Javascript, Java, C#, SQL, Bash
+Languages: Clojure(script), Python, JS/TS, Java, F#, SQL, Bash/Zsh
 Back end and cloud: PostgreSQL, MySQL, Elasticsearch, Kafka, RabbitMQ, GraphQL, AWS, Kubernetes, Docker, Terraform, GitHub Actions, Prometheus, Grafana
-Front end and testing: React, re-frame, Next.js, Angular, D3.js, Playwright, Cypress
-AI tooling: Claude, MCP servers, agent workflows, embeddings, Ollama
+Front end and testing: React, re-frame, Next.js, D3.js, Playwright, Cypress
+AI tooling: Claude Code, MCP servers, multi-agent orchestration, autonomous agents, agent memory, RAG, Ollama
 
 # Work history:
 ---
@@ -102,6 +102,7 @@ Description:
 # Projects:
 - Spacehammer: modal keyboard toolkit for macOS, 651 GitHub stars. https://github.com/agzam/spacehammer
 - LLM agent harness: 13 MCP servers and 12 skills for Claude Code, ECA and gptel (private repository).
+- mw-thesaurus.el: Merriam-Webster thesaurus client for Emacs, 116 GitHub stars. https://github.com/agzam/mw-thesaurus.el
 
 # Education:
 - Bachelor of Engineering, Tashkent University of Information Technologies
