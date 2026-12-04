@@ -1,6 +1,7 @@
 (ns resume.components
   "Hiccup components of the two-column web page."
-  (:require [clojure.string :as str]))
+  (:require [clojure.java.io :as io]
+            [clojure.string :as str]))
 
 (defn- links-block
   "Render profile links (email, github, linkedin, etc.)."
@@ -14,9 +15,18 @@
             :icon "email-icon.svg"})
      (map link profiles)]))
 
-(def pdf-icon
-  [:a.pdf-link {:href "resume.pdf"}
-   [:img {:src "img/pdf-icon.svg"}]])
+(def pdf-picker
+  "The PDF icon; a click on it offers the resume and the full CV."
+  [:details.pdf-picker
+   [:summary [:img {:src "img/pdf-icon.svg" :alt "PDF"}]]
+   [:ul
+    [:li [:a {:href "resume.pdf"} "Resume"]]
+    [:li [:a {:href "cv.pdf"} "Full CV"]]]])
+
+(defn pdf-picker-script
+  "Return the script that closes the PDF picker the way a menu closes."
+  []
+  [:script (slurp (io/resource "resume/pdf-picker.js"))])
 
 (defn header
   "Render the page header with name, headline, and profile links."

@@ -78,7 +78,7 @@
 
 (defn- content [view]
   [:div.content-container
-   c/pdf-icon
+   c/pdf-picker
    (for [f [c/header c/summary c/skills
             experience projects education]]
      (f view))
@@ -94,4 +94,5 @@
     (html/include-css "https://fonts.googleapis.com/css?family=Maven%20Pro")
     [:title (str (:name basics) ". " (:headline basics))]]
    [:body
-    (content view)]))
+    (content view)
+    (c/pdf-picker-script)]))

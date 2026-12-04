@@ -47,6 +47,12 @@
                             [(:title projects) (:title education)])]
           (is (nil? (first-missing text parts)))
           (is (not (re-find #"company address:|role:|keywords:" text))))))
+    (testing "every PDF the web page links to is built"
+      (let [hrefs (->> (slurp (str (fs/path dir "index.html")))
+                       (re-seq #"href=\"([^\"]+\.pdf)\"")
+                       (map second))]
+        (is (seq hrefs))
+        (is (every? #(fs/exists? (fs/path dir %)) hrefs))))
     (testing "the former simple-format file is the CV"
       (is (= (pdf-text (fs/path dir "cv.pdf"))
              (pdf-text (fs/path dir "simple-format.pdf")))))))

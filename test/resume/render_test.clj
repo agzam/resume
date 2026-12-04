@@ -35,13 +35,27 @@
     (is (= "<p>a &lt; b</p>" (html/render [:p "a < b"]))))
   (testing "a stylesheet is emitted as written"
     (is (= "<style>a > b { content: \"x\" }</style>"
-           (html/render [:style "a > b { content: \"x\" }"])))))
+           (html/render [:style "a > b { content: \"x\" }"]))))
+  (testing "a script is emitted as written"
+    (is (= "<script>if (a > b && c) f(\"x\");</script>"
+           (html/render [:script "if (a > b && c) f(\"x\");"])))))
 
 (deftest no-hidden-text-test
   (doseq [[file content] outputs
           :when (str/ends-with? file ".html")]
     (testing file
       (is (not (str/includes? content "hidden-label"))))))
+
+(deftest pdf-picker-test
+  (let [index (get outputs "index.html")]
+    (testing "the PDF icon opens a picker of both documents"
+      (is (ordered? index ["<details class=\"pdf-picker\">"
+                           "<summary>" "img/pdf-icon.svg" "</summary>"
+                           "<a href=\"resume.pdf\">Resume</a>"
+                           "<a href=\"cv.pdf\">Full CV</a>"
+                           "</details>"])))
+    (testing "the script that closes the picker follows it, unescaped"
+      (is (ordered? index ["</details>" "<script>" "(event) =>" "</script>"])))))
 
 (deftest plain-pages-test
   (let [resume (get outputs "resume.html")
