@@ -1,32 +1,46 @@
 (ns resume.core
-  "Entry point. Loads data, dispatches to templates, writes output."
-  (:require [clojure.edn :as edn]
+  "Entry point. Loads data, renders every output, writes it under docs/."
+  (:require [babashka.fs :as fs]
+            [clojure.edn :as edn]
+            [resume.pdf :as pdf]
             [resume.templates.full :as full]
-            [resume.templates.simple :as simple]
-            [resume.templates.text :as text]))
+            [resume.templates.plain :as plain]
+            [resume.templates.text :as text]
+            [resume.view :as view]))
 
 (def default-data-file "data/fullstack-dev.edn")
 
 (defn load-data
-  "Read and eval an EDN data file.
-  Eval handles inline (str ...) forms in the data."
+  "Read an EDN data file."
   ([] (load-data default-data-file))
   ([path]
-   (-> path slurp edn/read-string eval)))
+   (-> path slurp edn/read-string)))
 
-(def templates
-  {:full   {:render full/render   :output "docs/index.html"}
-   :simple {:render simple/render :output "docs/simple.html"}
-   :text   {:render text/render   :output "docs/resume.txt"}})
+(defn outputs
+  "Map each output file name to its rendered content.
+  simple.html is the CV under the URL of the former simple format."
+  [data]
+  (let [cv (view/view data :cv)
+        resume (view/view data :resume)
+        cv-page (plain/render cv)]
+    {"index.html"  (full/render cv)
+     "cv.html"     cv-page
+     "simple.html" cv-page
+     "resume.html" (plain/render resume)
+     "cv.txt"      (text/render cv)
+     "resume.txt"  (text/render resume)}))
 
 (defn generate
-  "Generate all resume output files from the data."
-  ([] (generate (load-data)))
-  ([data]
-   (doseq [[k {:keys [render output]}] templates]
-     (let [result (render data)]
-       (spit output result)
-       (println (str "  " output " (" (name k) ")"))))
+  "Write every output file into :out-dir, docs/ by default.
+  Prints the PDFs as well unless :pdf? is false."
+  ([] (generate (load-data) {}))
+  ([data {:keys [out-dir pdf?] :or {out-dir "docs" pdf? true}}]
+   (fs/create-dirs out-dir)
+   (doseq [[file content] (sort (outputs data))]
+     (spit (str (fs/path out-dir file)) content)
+     (println (str "  " (fs/path out-dir file))))
+   (when pdf?
+     (pdf/build! out-dir))
    (println "done.")))
 
 (defn -main [& _args]

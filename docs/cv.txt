@@ -1,0 +1,168 @@
+plain-text version for automated parsers, for a human-readable, visit:
+https://agzam.github.io/resume
+
+Name: Ag Ibragimov
+Title: Senior Software Engineer - Full-Stack Generalist
+Email: agzam.ibragimov@gmail.com
+LinkedIn: https://www.linkedin.com/in/agzam
+GitHub: https://github.com/agzam
+City: Little Elm
+State: TX
+Zipcode: 75068
+
+# Summary:
+Full-stack generalist, 20+ years of shipping production software: Clojure/JVM and Python services, Clojurescript/React front ends, AWS and Kubernetes. Currently building data-integration pipelines at Qlik and LLM agent tooling (13 MCP servers, autonomous review and test workflows). Domains: cybersecurity, fintech, data integration, genomics, video.
+
+# Skills:
+Languages: Clojure, Clojurescript, Javascript, Typescript, Python, Java, C#, F#, SQL, Lua, Fennel, Bash, Zsh, Common Lisp, Emacs Lisp, Janet
+AI tooling: Claude, Claude Code, GitHub Copilot, Ollama, Whisper, MCP servers with context-enrichment embeddings, autonomous agent pipelines
+Front end: React, re-frame, Angular, Next.js, HTML5, CSS, SASS, LESS, Stylus, Tailwind, MUI, Bootstrap, CSS transitions and animations, D3.js, C3.js, Vega-Lite, Web APIs: DOM, Web Animations, Notifications, Canvas, Web Storage, WebSockets, Geolocation, WebRTC, History, Clipboard
+Back end and data: PostgreSQL, MySQL, Elasticsearch, Couchbase, CockroachDB, XTDB, Kafka, RabbitMQ, Redis, MinIO, REST, GraphQL
+Cloud and delivery: AWS: S3, SQS, DynamoDB, EC2, ECS, EKS, Lambda, Kubernetes, Docker, Terraform, GitHub Actions, CircleCI, Jenkins, Concourse, Prometheus, Grafana
+Architecture: Microservices, Polylith, SOA, Serverless, n-tier, MVC, MVVM, DDD, CQRS, Event Sourcing, Rate Limiting, Caching
+Testing: Playwright, Cypress, Jest, Karma, Mocha, Chai, Jasmine, Nightwatch, Puppeteer, Selenium, test.check for generative, simulation, concurrent and end-to-end testing
+Operating systems: Linux: Arch, Ubuntu, Debian, Fedora, shells and command-line utilities, QEMU/KVM, VirtualBox, WSL, Windows: PowerShell, .NET, IIS, WPF, Active Directory, macOS: OSA/JXA, Hammerspoon
+
+# Work history:
+---
+Company: Qlik (Stitch)
+Job Title: Senior Software Developer
+Location: Remote
+From: 07/2024
+To: Present
+Skills: AWS, Claude, Clojure, Docker, GitHub Actions, GitHub Copilot, Java, Javascript, JVM, Kubernetes, MCP, MySQL, Playwright, PostgreSQL, Prometheus, Python, Terraform
+Description:
+- Shipped 200+ PRs across 50 repositories (Clojure, Python, Java, Singer connectors, Terraform) and reviewed 380 more.
+- Built per-dataset status and error reporting for Qlik Cloud Data Integration: one event contract across 5 services, so each failed dataset carries its own error message.
+- Audited the extraction path and shipped 14 fixes: connection-pool tuning in 3 JVM services (checkout timeout 60 s to 10 s), an O(n²) catalog build, per-batch linear lookups, temp-file leaks, retries with backoff, missing S3 and Solace timeouts.
+- Built LLM agent workflows that teammates have since picked up: PR review, end-to-end checks of the Qlik Cloud UI against Kubernetes and Splunk signals, a draft investigation for each new ticket.
+- Fixed a critical token-auth flaw that had gone undetected for months.
+- Ran the 2026 disaster-recovery exercise behind the SOC 2 audit: 12 PRs to Terraform and deploy tooling, 7 gaps filed, recovery time objective re-measured.
+- Fixed the root cause of a production loader outage (a JDBC driver incompatible with Java 8) across 8 repositories and added a build check that blocks the same error.
+- Split a 131-connector deploy workflow, whose ~3,000-node run graph GitHub could not render, into sharded runs and lifted its 20-job parallelism cap.
+- Moved the Snowflake loader from an unsupported JDBC 3.14 to 4.4, added OAuth to 4 connectors, and merged 13 PRs into the open-source Singer taps.
+---
+Company: Command Zero
+Job Title: Senior Software Developer
+Location: Austin, TX / Remote
+From: 10/2023
+To: 01/2024
+Skills: AWS, Clojure, CockroachDB, Grafana, JVM, Polylith, Prometheus
+Description:
+- Restructured the Clojure backend into Polylith components, added Prometheus/Grafana metrics, and extended the CockroachDB-backed services.
+---
+Company: Cisco
+Job Title: Senior Software Developer
+Location: San Jose, CA / Remote
+From: 06/2020
+To: 10/2023
+Skills: AWS, Clojure, Clojurescript, Cypress, Docker, Elasticsearch, GitHub Actions, GraphQL, JVM, Next.js, Node.js, React, re-frame
+Description:
+- Extended the open-source Cisco Threat Intelligence API and data model with 61 merged PRs (threatgrid/ctia, ctim): 4 asset entity types across schema, REST, GraphQL and bulk routes, plus a rework of full-text search on Elasticsearch.
+- Designed and built a WYSIWYG documentation editor with live preview and diffs, replacing the Markdown-in-JSON that the docs team hand-edited and pushed through PATCH routes.
+- Built the Technical Assistance Center support portal, which cut incident escalations by nearly 50%.
+- Gave the search API explicit searchable-field mappings and support for multiple full-text queries per request.
+- Integrated third-party products such as Palo Alto Cortex and Cybereason into IROH, the Incident Response Orchestration Hub.
+- Led a team to the finals of the 2023 Cisco Secure Hackathon, among about 350 entries, with a Webex integration prototype.
+---
+Company: Dividend Finance
+Job Title: Senior Software Developer
+Location: San Francisco / Hybrid
+From: 11/2018
+To: 05/2020
+Skills: Amazon S3, CircleCI, Clojure, Clojurescript, Heroku, Jenkins, JVM, PostgreSQL, Puppeteer, RabbitMQ, React, re-frame, Salesforce, Selenium, Terraform
+Description:
+- Built the loan portal for homeowners and solar installers and its partner API: Clojure services over Salesforce and Postgres, Clojurescript/re-frame front end.
+- Wrote the audit-log system and the end-to-end test framework from scratch, and helped launch the capital-provider program with banks such as KeyBank.
+- Implemented the internal document warehousing system.
+- Built the front end with Material-UI React components and a responsive layout for desktop and mobile.
+---
+Company: Funding Circle
+Job Title: Senior Software Developer
+Location: San Francisco / Hybrid
+From: 02/2016
+To: 11/2018
+Skills: CircleCI, Clojure, Clojurescript, Docker, HoneySQL, JVM, Kafka, Mesos, Om Next, PostgreSQL, React, re-frame, RethinkDB, Ruby, Ruby on Rails
+Description:
+- Built the FinOps portal for transaction tracking, deposit monitoring and reconciliation under net-capital rules: Clojurescript front end, Clojure APIs, Postgres views fed from Kafka.
+- Introduced a UI component pattern - spec, style and render function per block - reused across the portal; organized and hosted local meetups.
+- Wrote the portal first in Om Next and later refactored it to re-frame.
+- Several Employee of the Month nominations and multiple Best Team awards.
+---
+Company: Mobitor
+Job Title: Lead Frontend Developer
+Location: Walnut Creek, CA
+From: 04/2015
+To: 02/2016
+Skills: Angular, Babel, Bower, CoffeeScript, Couchbase, Docker, Gulp, Karma, Node.js, PostCSS, Protractor, RxJS
+Description:
+- Implemented a web portal for managing medical devices - orthopedic and spine surgery implants, and supplemental equipment.
+- Used Angular with a Node backend that talked to a .NET API in C# and MS SQL Server.
+---
+Company: Invitae
+Job Title: Lead Frontend Developer
+Location: San Francisco
+From: 05/2014
+To: 04/2015
+Skills: Angular, Browserify, CoffeeScript, D3.js, Django, Elasticsearch, Gulp, Karma, Node.js, Protractor, Python, Ramda, RxJS, Stylus
+Description:
+- Designed and implemented an asset tracking and dashboard web app with charts, graphs and spreadsheets: Angular in CoffeeScript on a Django and Python backend.
+---
+Company: Vevo
+Job Title: Senior Software Developer
+Location: New York City / San Francisco
+From: 01/2012
+To: 05/2014
+Skills: Amazon S3, Amazon SQS, Angular, ASP.NET, C#, CoffeeScript, DynamoDB, F#, Javascript, Node.js, SQL Server, Typescript
+Description:
+- Designed and implemented a cloud-based, task-driven, concurrent and scalable video encoding system. A redesign from scratch made it ten times more efficient in benchmarks.
+- Led a group of developers in rebuilding the admin web site for partners and internal use (ASP.NET, Angular.js).
+- Implemented the Chromecast integration for Google's partner pilot program, which placed Vevo among the very first Chromecast-compatible apps.
+- Built the first Apple TV Vevo app.
+- Played a major part in redesigning vevo.com.
+---
+Company: Bunk1.com
+Job Title: Frontend Developer
+Location: New York City
+From: 2011
+To: 2011
+Skills: ASP.NET, Backbone.js, C#, Javascript, jQuery, Objective-C, Xamarin
+Description:
+- Designed a calendar widget for the web application (ASP.NET, jQuery).
+- Developed an iOS app on the Xamarin stack.
+---
+Company: USeDirect
+Job Title: Application Developer
+Location: Roslyn Heights, NY
+From: 2010
+To: 2010
+Skills: C#, SQL Server, WPF
+Description:
+- Worked on a Microsoft Dynamics desktop UI shell (WPF, C#).
+---
+Company: Self-employed
+Job Title: Freelance Programmer
+Location: New York City
+From: 2009
+To: 2009
+Skills: C#, Javascript, PHP, WordPress
+Description:
+- Built a high-frequency trading app for Dimension Capital: a fast, responsive, secure automated decision-making tool for trading.
+- QA automation for RI Communications Group.
+- Various web projects (WordPress, PHP, Javascript).
+---
+Jobs before 2009 are not listed. Earlier projects include a system for an air cargo company in Dubai, a TV commercial monitoring suite for a national TV company, and a hotel management ERP system.
+
+# Projects:
+- Spacehammer: Modal keyboard toolkit for macOS, built on Hammerspoon and Fennel. 651 GitHub stars. https://github.com/agzam/spacehammer
+- LLM agent harness: 13 MCP servers (Emacs eval, browser automation, Kubernetes, Kitty, Slack, Splunk, org-roam notes with semantic search over custom embeddings) and 12 skills, plus a setup script that propagates the configuration to Claude Code, ECA, Claude Desktop and gptel. Private repository.
+- mw-thesaurus.el: Merriam-Webster thesaurus client for Emacs. 116 GitHub stars. https://github.com/agzam/mw-thesaurus.el
+- browser-hist.el: Browser history search for Emacs, a base for automating tasks such as retrieving every URL from a page. 56 GitHub stars. https://github.com/agzam/browser-hist.el
+- mxp - Emacs Piper: Shell script for piping in and out of Emacs buffers. 40 GitHub stars. https://github.com/agzam/mxp
+- wiktionary-bro.el: Etymology lookup tool for Emacs. https://github.com/agzam/wiktionary-bro.el
+- consult-hn: Hacker News search for Emacs. https://github.com/agzam/consult-hn
+- el slacko: Slack search and more, for Emacs. https://github.com/agzam/slacko.el
+
+# Education:
+- Bachelor of Engineering, Tashkent University of Information Technologies
+- SANS SEC504 training - Hacker Tools, Techniques, and Incident Handling

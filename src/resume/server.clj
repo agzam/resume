@@ -24,6 +24,11 @@
 (defonce ^:private version (atom 0))
 (defonce ^:private watching? (atom false))
 
+(defn- regenerate!
+  "Rewrite the pages only; printing the PDFs would slow every reload."
+  []
+  (core/generate (core/load-data) {:pdf? false}))
+
 (def ^:private reload-script
   "<script>(function(){var v;setInterval(function(){fetch('/__version').then(function(r){return r.text()}).then(function(n){if(v&&n!==v)location.reload();v=n}).catch(function(){})},1000)})()</script>")
 
@@ -84,7 +89,7 @@
           (when (not= curr prev)
             (println "data changed, regenerating...")
             (try
-              (core/generate)
+              (regenerate!)
               (swap! version inc)
               (catch Exception e
                 (println "regeneration error:" (.getMessage e)))))
@@ -98,7 +103,7 @@
   Regenerates resume files before serving."
   ([] (start! 3000))
   ([port]
-   (core/generate)
+   (regenerate!)
    (swap! version inc)
    (start-watcher!)
    (reset! server (http/run-server handler {:port port}))

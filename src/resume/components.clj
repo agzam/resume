@@ -1,96 +1,79 @@
 (ns resume.components
-  "Shared hiccup components used across resume templates."
-  (:require [clojure.string :as str]
-            [resume.html :as html]))
+  "Hiccup components of the two-column web page."
+  (:require [clojure.string :as str]))
 
 (defn- links-block
   "Render profile links (email, github, linkedin, etc.)."
-  [data]
+  [{:keys [email profiles]}]
   (let [link (fn [{:keys [url icon label]}]
                [:li [:a {:href url}
                      (when icon [:img {:src (str "img/" icon)}])
-                     (cond
-                       label label
-                       url (str/replace url #"https://|mailto:" ""))]])
-        email (-> data :basics :email)]
+                     (or label (str/replace url #"https://|mailto:" ""))]])]
     [:ul.links
      (link {:url (str "mailto:" email)
             :icon "email-icon.svg"})
-     (map link (-> data :basics :profiles))]))
+     (map link profiles)]))
 
 (def pdf-icon
   [:a.pdf-link {:href "resume.pdf"}
    [:img {:src "img/pdf-icon.svg"}]])
 
 (defn header
-  "Render resume header with name, label, and profile links."
-  [{:keys [basics] :as data}]
-  (let [{:keys [name label]} basics]
-    [:div.header
-     [:div.title
-      [:h1.name name]
-      [:p.role label]]
-     (links-block data)]))
+  "Render the page header with name, headline, and profile links."
+  [{:keys [basics]}]
+  [:div.header
+   [:div.title
+    [:h1.name (:name basics)]
+    [:p.role (:headline basics)]]
+   (links-block basics)])
 
 (defn summary
-  "Render summary section."
-  [data]
-  (let [{:keys [title content bullet-points?]} (-> data :basics :summary)]
-    [:div.summary
-     [:h2 title]
-     (if bullet-points?
-       [:ul (map (fn [item] [:li item]) content)]
-       content)]))
+  "Render the summary section, one paragraph per sentence."
+  [{:keys [basics]}]
+  [:div.summary
+   [:h2 "Summary"]
+   (for [sentence (:summary basics)]
+     [:p sentence])])
 
 (defn skills
-  "Render skills section."
-  [data]
+  "Render the skills section, one list item per group."
+  [{:keys [skills]}]
   [:div.skills
    [:h2 "Skills"]
-   [:p (-> data :basics :skills)]])
-
-(defn interval
-  "Format a date range for display."
-  [start end]
-  (cond
-    (= start end) start
-    (nil? end) (str "Since " start)
-    :else (str start "-" end)))
+   [:ul.skills
+    (for [{:keys [items] :as group} skills]
+      [:li
+       [:span.label (str (:name group) ":")]
+       [:p (str/join ", " items)]])]])
 
 (defn keywords-block
-  "Render a keywords/tags block for a work entry."
+  "Render the stack of a work entry."
   [kws]
-  (let [underscore->spc #(str/replace % #"_" " ")
-        kws (->> kws
-                 (map (comp underscore->spc name))
-                 sort)]
-    [:div.keywords
-     [:span.hidden-label "keywords:"]
-     [:p (str/join ", " kws)]]))
-
-(defn- first-sentence [s]
-  (-> s (str/split #"\. ") first str/trim))
+  [:div.keywords
+   [:p (str/join ", " (sort-by str/lower-case kws))]])
 
 (defn metas
   "Render meta tags for SEO and OpenGraph."
-  [data]
-  (list
-   [:meta {:name "copyright"
-           :content "Ag Ibragimov. All registered trademarks belong to their respective owners"}]
-   [:meta {:name "description"
-           :content "Ag Ibragimov. Software Developer. Resume"}]
-   [:meta {:name "keywords"
-           :content (str "front-end, back-end, fullstack, developer, engineer, clojure, clojurescript, "
-                         "javascript, react, object-oriented, functional, FP, Emacs, Vim, "
-                         "d3, css3, cybersecurity.")}]
-   [:meta {:name "revisit-after" :content "2 days"}]
-   [:meta {:http-equiv "cache-control" :content "no-cache"}]
-   [:meta {:name "viewport" :content "initial-scale=1, width=device-width"}]
-   (for [[prop content] {:title "Ag Ibragimov. Software Developer."
-                         :type "website"
-                         :url "https://agzam.github.io/resume"
-                         :description (-> data :basics :summary :content
-                                         html/hiccup->text first-sentence)
-                         :image "img/avatar.jpeg"}]
-     [:meta {:property (str "og:" (name prop))
-             :content content}])))
+  [{:keys [basics]}]
+  (let [{:keys [headline] person :name} basics
+        title (str person ". " headline)]
+    (list
+     [:meta {:charset "utf-8"}]
+     [:meta {:name "copyright"
+             :content (str person ". All registered trademarks belong to their respective owners")}]
+     [:meta {:name "author" :content person}]
+     [:meta {:name "description" :content (str title ". CV")}]
+     [:meta {:name "keywords"
+             :content (str "front-end, back-end, fullstack, developer, engineer, clojure, clojurescript, "
+                           "javascript, react, object-oriented, functional, FP, Emacs, Vim, "
+                           "d3, css3, cybersecurity.")}]
+     [:meta {:name "revisit-after" :content "2 days"}]
+     [:meta {:http-equiv "cache-control" :content "no-cache"}]
+     [:meta {:name "viewport" :content "initial-scale=1, width=device-width"}]
+     (for [[prop content] {:title title
+                           :type "website"
+                           :url "https://agzam.github.io/resume"
+                           :description (first (:summary basics))
+                           :image "img/avatar.jpeg"}]
+       [:meta {:property (str "og:" (name prop))
+               :content content}]))))

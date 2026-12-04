@@ -1,71 +1,72 @@
 (ns resume.templates.full
-  "Full resume template with thread decorations, projects, and education."
+  "Two-column web page with thread decorations; it shows the full CV."
   (:require [resume.components :as c]
-            [resume.html :as html]))
+            [resume.html :as html]
+            [resume.view :as view]))
 
 (defn- experience
-  "Render work experience with thread decorations and keyword tags."
+  "Render work experience with thread decorations and the stack of each job."
   [{:keys [work]}]
-  (let [{:keys [title content prior-experience-not-provided-note]} work]
+  (let [{:keys [title roles note]} work]
     [:div.experience
      [:h2 title]
      [:ul.experience
-      (map
-       (fn [{:keys [company website position
-                    start end highlights keywords]}]
-         [:li.company
-          [:div
-           [:div.summary
-            (if website
-              [:a.name {:href website} company]
-              [:div.name company])
-            [:div.thread-decor-h]
-            [:span.hidden-label "company address:"]
-            [:span.hidden-label "role:"]
-            [:div.role position]
-            [:div.interval (c/interval start end)]
-            (c/keywords-block keywords)]
-           [:div.details
-            [:div.thread-decor-v]
-            [:div.text (map identity highlights)]]]])
-       content)
-      (when prior-experience-not-provided-note
+      (for [{:keys [company website position start end
+                    about highlights keywords]} roles]
+        [:li.company
+         [:div
+          [:div.summary
+           (if website
+             [:a.name {:href website} company]
+             [:div.name company])
+           [:div.thread-decor-h]
+           [:div.role position]
+           [:div.interval (view/interval start end)]
+           (c/keywords-block keywords)]
+          [:div.details
+           [:div.thread-decor-v]
+           [:div.text
+            (when about [:p about])
+            [:ul (for [h highlights] [:li h])]]]]])
+      (when note
         [:li.prior-exp-not-provided
-         [:p prior-experience-not-provided-note]])]]))
+         [:p note]])]]))
 
 (defn- projects
-  "Render personal projects section."
+  "Render the projects section."
   [{:keys [projects]}]
-  (let [{:keys [title content note]} projects]
+  (let [{:keys [title items note]} projects]
     [:div.projects
      [:h2 title]
      [:ul.projects
-      (map
-       (fn [{:keys [name link description]}]
-         [:li.project
-          [:div
-           [:div.summary
-            [:a.name {:href link} name]
-            [:div.thread-decor-h]]
-           [:div.description
-            [:div.thread-decor-v]
-            [:div.text description]]]])
-       content)
+      (for [{:keys [link text] :as item} items]
+        [:li.project
+         [:div
+          [:div.summary
+           (if link
+             [:a.name {:href link} (:name item)]
+             [:div.name (:name item)])
+           [:div.thread-decor-h]]
+          [:div.description
+           [:div.thread-decor-v]
+           [:div.text text]]]])
       [:li.note [:p note]]]]))
 
 (defn- education
-  "Render education section."
+  "Render the education section: degrees first, then training."
   [{:keys [education]}]
-  (let [{:keys [title content]} education]
+  (let [{:keys [title content training]} education]
     [:div.education
      [:h2 title]
      [:ul
-      (map
-       (fn [{:keys [institution website area study-type]}]
-         [:li
-          [:p (str study-type " of " area)]
-          [:p.institution [:a {:href website} institution]]])
-       content)]]))
+      (for [{:keys [institution website area study-type]} content]
+        [:li
+         [:p (str study-type " of " area)]
+         [:p.institution [:a {:href website} institution]]])
+      (for [{:keys [note] :as course} training]
+        [:li
+         [:p (:name course)]
+         [:p.institution note]])]]))
 
 (defn- updated
   "Render the 'last updated' footer date."
@@ -75,23 +76,22 @@
     [:div.updated-date
      (str "updated:" (.format now fmt))]))
 
-(defn- content [data]
+(defn- content [view]
   [:div.content-container
    c/pdf-icon
    (for [f [c/header c/summary c/skills
             experience projects education]]
-     (f data))
+     (f view))
    (updated)])
 
 (defn render
-  "Render the full resume as an HTML string."
-  [{:keys [basics] :as data}]
+  "Render VIEW, built by `resume.view/view`, as the two-column web page."
+  [{:keys [basics] :as view}]
   (html/html5
    [:head
-    (c/metas data)
+    (c/metas view)
     (html/include-css "styles.css")
     (html/include-css "https://fonts.googleapis.com/css?family=Maven%20Pro")
-    [:title (str (:name basics) ". "
-                 (html/hiccup->flat-text (:label basics)))]]
+    [:title (str (:name basics) ". " (:headline basics))]]
    [:body
-    (content data)]))
+    (content view)]))

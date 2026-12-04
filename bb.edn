@@ -7,4 +7,11 @@
   serve {:doc "Start dev server on port 3000"
          :task (do (require '[resume.server])
                    ((resolve 'resume.server/start!))
-                   (deref (promise)))}}}
+                   (deref (promise)))}
+  test {:doc "Run the tests; the PDF tests need a Chromium-family browser and poppler"
+        :extra-paths ["test"]
+        :task (let [nss '[resume.view-test resume.render-test resume.pdf-test]]
+                (apply require 'clojure.test nss)
+                (let [{:keys [fail error]} (apply (resolve 'clojure.test/run-tests) nss)]
+                  (when (pos? (+ fail error))
+                    (System/exit 1))))}}}

@@ -1,77 +1,76 @@
 (ns resume.templates.text
-  "Plain text resume for automated parsing systems."
-  (:require [clojure.string :as str]
-            [resume.html :as html]))
+  "Plain text resume and CV for automated parsing systems."
+  (:require [clojure.string :as str]))
 
 (defn- datestr->mm-yyyy
-  "Convert 'Oct 2023' or 'June 2020' to '10/2023' or '06/2020'."
+  "Convert `Oct 2023` to `10/2023`; a bare year passes through."
   [datestr]
-  (when-not (str/blank? datestr)
-    (let [fmt-out (java.time.format.DateTimeFormatter/ofPattern "MM/yyyy")
-          try-parse (fn [pat]
-                      (try (java.time.YearMonth/parse
-                            datestr
-                            (java.time.format.DateTimeFormatter/ofPattern pat))
-                           (catch Exception _ nil)))
-          ym (or (try-parse "MMM yyyy")
-                 (try-parse "MMMM yyyy"))]
-      (some-> ym (.format fmt-out)))))
+  (if (re-matches #"\d{4}" datestr)
+    datestr
+    (-> (java.time.YearMonth/parse
+         datestr
+         (java.time.format.DateTimeFormatter/ofPattern "MMM yyyy" java.util.Locale/ENGLISH))
+        (.format (java.time.format.DateTimeFormatter/ofPattern "MM/yyyy")))))
 
 (defn- personal-info
-  "Render personal info block as text."
-  [data]
-  (let [{:keys [name label email location]} (:basics data)
-        {:keys [city state zipcode]} location
-        profile-url (fn [network]
-                      (->> (:basics data) :profiles
-                           (filter #(= network (:network %)))
-                           first :url))]
-    (format
-     (str "plain-text version for automated parsers, "
-          "for a human-readable, visit:\n"
-          "https://agzam.github.io/resume\n\n"
-          "Name: %s\n"
-          "Title: %s\n"
-          "Email: %s\n"
-          "LinkedIn: %s\n"
-          "GitHub: %s\n"
-          "City: %s\n"
-          "State: %s\n"
-          "Zipcode: %s\n\n")
-     name (html/hiccup->flat-text label) email
-     (profile-url "LinkedIn")
-     (profile-url "GitHub")
-     city state zipcode)))
+  "Render the personal info block as labeled lines."
+  [{:keys [headline email location profiles] :as basics}]
+  (let [{:keys [city state zipcode]} location
+        url-of (fn [network]
+                 (->> profiles (filter #(= network (:network %))) first :url))]
+    (str/join
+     "\n"
+     ["plain-text version for automated parsers, for a human-readable, visit:"
+      "https://agzam.github.io/resume"
+      ""
+      (str "Name: " (:name basics))
+      (str "Title: " headline)
+      (str "Email: " email)
+      (str "LinkedIn: " (url-of "LinkedIn"))
+      (str "GitHub: " (url-of "GitHub"))
+      (str "City: " city)
+      (str "State: " state)
+      (str "Zipcode: " zipcode)])))
 
-(defn- experience-entry
-  "Render a single work entry as text."
-  [{:keys [highlights start end company position location keywords]}]
-  (format (str "Company: %s\n"
-               "Job Title: %s\n"
-               "Location: %s\n"
-               "From: %s\n"
-               (if end "To: %s\n" "%s")
-               "Skills: %s\n"
-               "Description:\n%s")
-          company
-          position
-          location
-          (datestr->mm-yyyy start)
-          (if end (datestr->mm-yyyy end) "")
-          (->> keywords (map name) (str/join ", "))
-          (html/hiccup->text highlights)))
+(defn- role-entry
+  "Render a single work entry as labeled lines."
+  [{:keys [company position location start end keywords brief highlights]}]
+  (str/join
+   "\n"
+   (concat
+    [(str "Company: " company)
+     (str "Job Title: " position)
+     (str "Location: " location)
+     (str "From: " (datestr->mm-yyyy start))
+     (str "To: " (if end (datestr->mm-yyyy end) "Present"))
+     (str "Skills: " (str/join ", " keywords))
+     "Description:"]
+    (when brief [(str "- " brief)])
+    (map #(str "- " %) highlights))))
+
+(defn- section [title lines]
+  (str "# " title ":\n" (str/join "\n" lines) "\n"))
 
 (defn render
-  "Render the resume as plain text."
-  [data]
-  (let [sep "---\n"
-        summary (->> data :basics :summary :content
-                     html/hiccup->text
-                     (format "# Summary:\n%s\n"))
-        experience (->> data :work :content
-                        (map experience-entry)
-                        (str/join sep))]
-    (str (personal-info data)
-         summary
-         "# Work history:\n" sep
-         experience)))
+  "Render VIEW, built by `resume.view/view`, as plain text."
+  [{:keys [basics skills work projects education]}]
+  (str/join
+   "\n"
+   [(str (personal-info basics) "\n")
+    (section "Summary" [(str/join " " (:summary basics))])
+    (section "Skills"
+             (for [{:keys [items] :as group} skills]
+               (str (:name group) ": " (str/join ", " items))))
+    (section "Work history"
+             (concat
+              (mapcat (fn [role] ["---" (role-entry role)]) (:roles work))
+              (when-let [note (:note work)] ["---" note])))
+    (section "Projects"
+             (for [{:keys [link text] :as item} (:items projects)]
+               (str "- " (:name item) ": " text (when link (str " " link)))))
+    (section "Education"
+             (concat
+              (for [{:keys [study-type area institution]} (:content education)]
+                (str "- " study-type " of " area ", " institution))
+              (for [{:keys [note] :as course} (:training education)]
+                (str "- " (:name course) (when note (str " (" note ")"))))))]))

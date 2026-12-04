@@ -6,6 +6,11 @@
   #{:area :base :br :col :embed :hr :img :input
     :link :meta :source :track :wbr})
 
+;; A browser reads the content of these elements as raw text, so an
+;; escaped `>` or `"` in a stylesheet stays escaped and breaks the rule.
+(def ^:private raw-text-elements
+  #{:style :script})
+
 (defn escape-html
   "Escape special characters for safe HTML text content."
   [s]
@@ -70,8 +75,16 @@
             attrs (cond-> (dissoc (or attrs {}) :class)
                     (seq all-classes) (assoc :class (str/join " " all-classes))
                     id (assoc :id id))]
-        (if (void-elements (keyword tag))
+        (cond
+          (void-elements (keyword tag))
           (str "<" tag (render-attrs attrs) ">")
+
+          (raw-text-elements (keyword tag))
+          (str "<" tag (render-attrs attrs) ">"
+               (str/join "" content)
+               "</" tag ">")
+
+          :else
           (str "<" tag (render-attrs attrs) ">"
                (render-content content)
                "</" tag ">")))
@@ -82,7 +95,7 @@
 (defn html5
   "Wrap hiccup content in an HTML5 document."
   [& content]
-  (str "<!DOCTYPE html>\n<html>"
+  (str "<!DOCTYPE html>\n<html lang=\"en\">"
        (render-content content)
        "</html>\n"))
 
@@ -90,40 +103,3 @@
   "Return a hiccup link element for a CSS stylesheet."
   [url]
   [:link {:href url :rel "stylesheet" :type "text/css"}])
-
-(defn hiccup->text
-  "Convert a hiccup form to plain text with basic formatting."
-  [form]
-  (cond
-    (nil? form) ""
-    (string? form) form
-    (vector? form)
-    (let [[tag & rest] form
-          content (if (map? (first rest)) (next rest) rest)]
-      (case tag
-        :p (str (str/join " " (map hiccup->text content)) "\n")
-        :ul (->> content
-                 (map #(str "- " (hiccup->text %) "\n"))
-                 (str/join ""))
-        (str/join " " (map hiccup->text content))))
-    (sequential? form)
-    (str/join "" (map hiccup->text form))
-    :else ""))
-
-(defn hiccup->flat-text
-  "Extract all text from hiccup without any formatting.
-  Useful for titles, meta descriptions, etc."
-  [form]
-  (cond
-    (nil? form) ""
-    (string? form) form
-    (sequential? form)
-    (let [items (if (and (vector? form) (keyword? (first form)))
-                  (let [[_ & rest] form]
-                    (if (map? (first rest)) (next rest) rest))
-                  form)]
-      (->> items
-           (map hiccup->flat-text)
-           (remove str/blank?)
-           (str/join " ")))
-    :else ""))

@@ -1,12 +1,11 @@
 {:basics
  {:name "Ag Ibragimov"
-  :label [:ul
-          [:li "Experienced Software Developer."]
-          [:li "Senior Fullstack engineer."]]
+  :headline "Senior Software Engineer - Full-Stack Generalist"
   :email "agzam.ibragimov@gmail.com"
   :location {:city "Little Elm"
              :state "TX"
-             :zipcode "75068"}
+             :zipcode "75068"
+             :metro "Dallas-Fort Worth"}
   :profiles [{:network "LinkedIn"
               :url "https://www.linkedin.com/in/agzam"
               :username "agzam"
@@ -19,240 +18,142 @@
               :url "https://maps.app.goo.gl/f3VXCWkkptwUMcxA9"
               :label "Little Elm, TX, 75068"
               :icon "home.svg"}]
-  :summary {:title "Summary"
-            :bullet-points? false
-            :content
-            [:div
-             [:p "True generalist. 20+ years across  web, mobile, cloud and LLM agent systems."]
-             [:p "Cybersecurity, Fintech, Bioinformatics, Video and Data Processing."]
-             [:p "Strong remote collaborator; Toolsmith and automation addict."]]}
-  :skills
-  [:ul.skills
-   [:li
-    [:p
-     [:span.label "Languages:"]
-     [:span (str "Clojure(script), Javascript/Typescript,  "
-                 "Python, Java, C#/F#, Lua/Fennel, bash/zsh, "
-                 "Common Lisp/Elisp/Janet")]]]
-   [:li
-    [:span.label "AI Tools:"]
-    [:p (str
-         "Ollama, Whisper, Claude, etc. "
-         "Custom complex MCPs with context enrichment embeddings. "
-         "Fully autonomous AI-driven pipelines.")]]
-   [:li [:span.label "Front-End:"]
-    [:p (str "HTML5; CSS and preprocessors - SASS, "
-             "LESS, Stylus; Tailwind, MUI, Bootstrap, etc.;  "
-             "master of transitions and animations. ")]
-    [:p (str "DataViz - D3, C3, VegaLite.")]
-    [:p (str "WebAPIs - DOM, Console, Web Animation, Notification, "
-             "Canvas, Web Storage, WebSockets, Geolocation, "
-             "WebRTC, History, Clipboard, etc.")]
-    [:p (str "Frameworks: React, Angular, Next.")]]
-   [:li
-    [:span.label "Back-End:"]
-    [:p (str "Postgres, Elasticsearch, Couchbase, CockroachDB, "
-             "XTDB, Kafka, RabbitMQ, Redis, min.io.")]
-    [:p (str "AWS - S3, SQS, DynamoDB, EC2, ECS, EKS, Lambda, etc.")]
-    [:p (str "CircleCI, Jenkins, Concourse, GitHub Actions.")]]
-   [:li
-    [:span.label "Architecture & Design:"]
-    [:p (str "Microservices, Polylith, SOA, "
-             "Serverless, n-tier, MVC, MVVM, DDD, CQRS, "
-             "Event Sourcing, Rate Limiting, Caching, etc.")]]
-   [:li
-    [:span.label "Testing:"]
-    [:p (str "Playwright, Cypress, Jest, Karma, Mocha, Chai, Jasmine, "
-             "Nightwatch, Puppeteer, Selenium.")]
-    [:p (str "clojure/test.check - generative, simulation, "
-             "concurrent, end-to-end, etc., types of testing.")]]
-   [:li
-    [:span.label "Operating Systems:"]
-    [:div
-     [:p (str "Linux - Arch, Ubuntu, Debian, Fedora; "
-              "shells, command-line utilities.")]
-     [:p (str "QEMU/KVM, VirtualBox, WSL, Docker, Kubernetes.")]]
-    [:p (str "Windows - PowerShell, .NET, IIS, WPF, AD")]
-    [:p (str "macOS - OSA/JXA, Hammerspoon.")]]]}
+  :summary ["Full-stack generalist, 20+ years of shipping production software: Clojure/JVM and Python services, Clojurescript/React front ends, AWS and Kubernetes."
+            "Currently building data-integration pipelines at Qlik and LLM agent tooling (13 MCP servers, autonomous review and test workflows)."
+            "Domains: cybersecurity, fintech, data integration, genomics, video."]}
+
+ :skills
+ {:resume
+  [{:name "Languages"
+    :items ["Clojure" "Clojurescript" "Python" "Typescript" "Javascript" "Java" "C#" "SQL" "Bash"]}
+   {:name "Back end and cloud"
+    :items ["PostgreSQL" "MySQL" "Elasticsearch" "Kafka" "RabbitMQ" "GraphQL" "AWS" "Kubernetes" "Docker" "Terraform" "GitHub Actions" "Prometheus" "Grafana"]}
+   {:name "Front end and testing"
+    :items ["React" "re-frame" "Next.js" "Angular" "D3.js" "Playwright" "Cypress"]}
+   {:name "AI tooling"
+    :items ["Claude" "MCP servers" "agent workflows" "embeddings" "Ollama"]}]
+
+  :cv
+  [{:name "Languages"
+    :items ["Clojure" "Clojurescript" "Javascript" "Typescript" "Python" "Java" "C#" "F#" "SQL" "Lua" "Fennel" "Bash" "Zsh" "Common Lisp" "Emacs Lisp" "Janet"]}
+   {:name "AI tooling"
+    :items ["Claude" "Claude Code" "GitHub Copilot" "Ollama" "Whisper" "MCP servers with context-enrichment embeddings" "autonomous agent pipelines"]}
+   {:name "Front end"
+    :items ["React" "re-frame" "Angular" "Next.js" "HTML5" "CSS" "SASS" "LESS" "Stylus" "Tailwind" "MUI" "Bootstrap" "CSS transitions and animations" "D3.js" "C3.js" "Vega-Lite"
+            "Web APIs: DOM, Web Animations, Notifications, Canvas, Web Storage, WebSockets, Geolocation, WebRTC, History, Clipboard"]}
+   {:name "Back end and data"
+    :items ["PostgreSQL" "MySQL" "Elasticsearch" "Couchbase" "CockroachDB" "XTDB" "Kafka" "RabbitMQ" "Redis" "MinIO" "REST" "GraphQL"]}
+   {:name "Cloud and delivery"
+    :items ["AWS: S3, SQS, DynamoDB, EC2, ECS, EKS, Lambda" "Kubernetes" "Docker" "Terraform" "GitHub Actions" "CircleCI" "Jenkins" "Concourse" "Prometheus" "Grafana"]}
+   {:name "Architecture"
+    :items ["Microservices" "Polylith" "SOA" "Serverless" "n-tier" "MVC" "MVVM" "DDD" "CQRS" "Event Sourcing" "Rate Limiting" "Caching"]}
+   {:name "Testing"
+    :items ["Playwright" "Cypress" "Jest" "Karma" "Mocha" "Chai" "Jasmine" "Nightwatch" "Puppeteer" "Selenium" "test.check for generative, simulation, concurrent and end-to-end testing"]}
+   {:name "Operating systems"
+    :items ["Linux: Arch, Ubuntu, Debian, Fedora" "shells and command-line utilities" "QEMU/KVM" "VirtualBox" "WSL" "Windows: PowerShell, .NET, IIS, WPF, Active Directory" "macOS: OSA/JXA, Hammerspoon"]}]}
 
  :work
- {:title "Professional experience"
-  :prior-experience-not-provided-note
-  (str "To keep it relevant, jobs prior to 2012 not listed; comprehensive list available upon request. "
-       "Past experiences include projects such as: "
-       "High-frequency trading app, "
-       "Air cargo company project in Dubai, "
-       "TV commercial monitoring suite for a national TV company, "
-       "Hotel management ERP system, and more.")
+ {:title "Experience"
+  :earlier-note "Jobs before 2009 are not listed. Earlier projects include a system for an air cargo company in Dubai, a TV commercial monitoring suite for a national TV company, and a hotel management ERP system."
   :content
-  [{:company "Qlik/Stitchdata"
+  [{:company "Qlik (Stitch)"
     :website "https://www.stitchdata.com"
     :industry "Data Management"
     :location "Remote"
     :position "Senior Software Developer"
     :start "Jul 2024"
-    :highlights [[:p "Automated cloud data ETL pipelines."]
-                 [:ul
-                  [:li (str "Key role in implementing QCDI project "
-                            "- Qlik Cloud Data Integration")]
-                  [:li (str "Autonomous agentic automation workflows - PR-review assistance; E2E Testing; Metrics monitoring.")]
-                  [:li (str "Streamlined a bunch of GHAs for performance. ")]
-                  [:li "Prometheus/Grafana metrics."]
-                  [:li "Fixed multiple vulnerabilities, including a critical token-auth flaw undetected for months."]]]
-    :keywords [:aws
-               :claude
-               :clojure
-               :copilot
-               :docker
-               :github_actions
-               :javascript
-               :jvm
-               :k8s
-               :mcp
-               :mysql
-               :playwright
-               :postgres
-               :prometheus
-               :python]
+    :about "Automated cloud data ETL pipelines."
+    :highlights
+    [{:resume? true
+      :text "Shipped 200+ PRs across 50 repositories (Clojure, Python, Java, Singer connectors, Terraform) and reviewed 380 more."}
+     {:resume? true
+      :text "Built per-dataset status and error reporting for Qlik Cloud Data Integration: one event contract across 5 services, so each failed dataset carries its own error message."}
+     {:resume? true
+      :text "Audited the extraction path and shipped 14 fixes: connection-pool tuning in 3 JVM services (checkout timeout 60 s to 10 s), an O(n²) catalog build, per-batch linear lookups, temp-file leaks, retries with backoff, missing S3 and Solace timeouts."}
+     {:resume? true
+      :text "Built LLM agent workflows that teammates have since picked up: PR review, end-to-end checks of the Qlik Cloud UI against Kubernetes and Splunk signals, a draft investigation for each new ticket."}
+     {:text "Fixed a critical token-auth flaw that had gone undetected for months."}
+     {:text "Ran the 2026 disaster-recovery exercise behind the SOC 2 audit: 12 PRs to Terraform and deploy tooling, 7 gaps filed, recovery time objective re-measured."}
+     {:text "Fixed the root cause of a production loader outage (a JDBC driver incompatible with Java 8) across 8 repositories and added a build check that blocks the same error."}
+     {:text "Split a 131-connector deploy workflow, whose ~3,000-node run graph GitHub could not render, into sharded runs and lifted its 20-job parallelism cap."}
+     {:text "Moved the Snowflake loader from an unsupported JDBC 3.14 to 4.4, added OAuth to 4 connectors, and merged 13 PRs into the open-source Singer taps."}]
+    :keywords ["AWS" "Claude" "Clojure" "Docker" "GitHub Actions" "GitHub Copilot" "Java" "Javascript" "JVM" "Kubernetes" "MCP" "MySQL" "Playwright" "PostgreSQL" "Prometheus" "Python" "Terraform"]
     :supervisor {:name "Arthur Ulfeldt"
                  :links ["https://www.linkedin.com/in/arthur-ulfeldt-5150aa5/"]}}
+
    {:company "Command Zero"
     :website "https://www.cmdzero.io"
     :industry "Cybersecurity"
-    :location "Austin,TX/Remote"
+    :location "Austin, TX / Remote"
     :position "Senior Software Developer"
     :start "Oct 2023"
     :end "Jan 2024"
-    :highlights [[:p "Cyber threat intelligence and digital forensics tool."]
-                 [:ul
-                  [:li "CockroachDB-driven backend enhancements."]
-                  [:li "Integrated various metrics into Prometheus/Grafana."]
-                  [:li "Polylith-based architectural redesign."]]]
-    :keywords [:clojure
-               :cockroachdb
-               :jvm
-               :aws
-               :polylith]
+    :about "Cyber threat intelligence and digital forensics tool."
+    :highlights
+    [{:resume? true
+      :text "Restructured the Clojure backend into Polylith components, added Prometheus/Grafana metrics, and extended the CockroachDB-backed services."}]
+    :keywords ["AWS" "Clojure" "CockroachDB" "Grafana" "JVM" "Polylith" "Prometheus"]
     :supervisor {:name "Alexander Saint Croix"
                  :links ["https://www.linkedin.com/in/saintx/"]}}
+
    {:company "Cisco"
     :website "https://security.cisco.com"
     :industry "Cybersecurity"
-    :location "San Jose,CA/Remote"
+    :location "San Jose, CA / Remote"
     :position "Senior Software Developer"
-    :start "June 2020"
+    :start "Jun 2020"
     :end "Oct 2023"
-    :highlights [[:p "XDR (formerly known as SecureX) - Cisco's famed cybersecurity threat detection and response platform."]
-                 [:ul
-                  [:li (str "CTIA and CTIM - Cisco Threat Intelligence API and the model; "
-                            "project IROH - Incident Response Orchestration Hub.")]
-                  [:li (str "Elasticsearch performance improvements;  "
-                            "Third party service integrations, "
-                            "e.g., Palo Alto Cortex and Cybereason.")]
-                  [:li (str "Built Cisco TAC portal, dropping number of incident escalations by nearly 50%.")]
-                  [:li (str "Designed, prototyped and developed high complexity "
-                            "management tool for the docs team.")]
-                  [:li (str "Annual hackathon participation with a unique and unconventional project. "
-                            "Nominated as a finalist among just a few, out of 300+ other submissions.")]
-                  [:li (str "SANS SEC504 certification - "
-                            "\"Hacker Tools, Techniques, and Incident Handling.\"")]]]
-    :keywords [:clojure
-               :clojurescript
-               :react
-               :re-frame
-               :elasticsearch
-               :aws
-               :cypress.io
-               :docker
-               :github_actions
-               :graphql
-               :jvm
-               :next.js
-               :node.js]
+    :about "XDR (formerly SecureX) - Cisco's cybersecurity threat detection and response platform."
+    :highlights
+    [{:resume? true
+      :text "Extended the open-source Cisco Threat Intelligence API and data model with 61 merged PRs (threatgrid/ctia, ctim): 4 asset entity types across schema, REST, GraphQL and bulk routes, plus a rework of full-text search on Elasticsearch."}
+     {:resume? true
+      :text "Designed and built a WYSIWYG documentation editor with live preview and diffs, replacing the Markdown-in-JSON that the docs team hand-edited and pushed through PATCH routes."}
+     {:resume? true
+      :text "Built the Technical Assistance Center support portal, which cut incident escalations by nearly 50%."}
+     {:text "Gave the search API explicit searchable-field mappings and support for multiple full-text queries per request."}
+     {:text "Integrated third-party products such as Palo Alto Cortex and Cybereason into IROH, the Incident Response Orchestration Hub."}
+     {:text "Led a team to the finals of the 2023 Cisco Secure Hackathon, among about 350 entries, with a Webex integration prototype."}]
+    :keywords ["AWS" "Clojure" "Clojurescript" "Cypress" "Docker" "Elasticsearch" "GitHub Actions" "GraphQL" "JVM" "Next.js" "Node.js" "React" "re-frame"]
     :supervisor [{:name "Michael Whitley"
                   :links ["https://www.linkedin.com/in/michaelwhitley/"]}
                  {:name "Guillaume Buisson"
                   :links ["https://www.linkedin.com/in/gbuisson/"]}]}
+
    {:company "Dividend Finance"
     :website "https://dividendfinance.com"
     :industry "Fintech"
-    :location "San Francisco/Hybrid"
+    :location "San Francisco / Hybrid"
     :position "Senior Software Developer"
     :start "Nov 2018"
     :end "May 2020"
-    :highlights [[:p (str "Dividend Finance offers residential solar loans, home improvement, "
-                          "and PACE financing products.")]
-                 [:p (str "Developed web portal for homeowners and solar installers "
-                          "with a comprehensive API for partners, financial institutions, "
-                          "and solar equipment firms.")]
-                 [:p (str "Clojure-driven API, loosely based on Luminus, "
-                          "with SFDC and Postgres as the systems of record.")]
-                 [:p (str "Clojurescript (Re-frame) frontend with Material-UI React Components. "
-                          "Responsive design aimed for both desktop and mobile.")]
-                 [:ul
-                  [:li "Built a refined and revised web-portal."]
-                  [:li "Created an audit log system from scratch."]
-                  [:li (str "Key role in launching new partnership program with "
-                            "multiple capital providers like Keybank.")]
-                  [:li "Implemented internal document warehousing system."]
-                  [:li (str "Vastly improved testing practices and test coverage. "
-                            "Forged E2E testing framework from scratch.")]]]
-    :keywords [:clojure
-               :clojurescript
-               :jvm
-               :re-frame
-               :circleci
-               :heroku
-               :jenkins
-               :postgresql
-               :puppeteer
-               :rabbitmq
-               :react
-               :s3
-               :salesforce
-               :selenium
-               :terraform]
+    :about "Residential solar loans, home improvement and PACE financing."
+    :highlights
+    [{:resume? true
+      :text "Built the loan portal for homeowners and solar installers and its partner API: Clojure services over Salesforce and Postgres, Clojurescript/re-frame front end."}
+     {:resume? true
+      :text "Wrote the audit-log system and the end-to-end test framework from scratch, and helped launch the capital-provider program with banks such as KeyBank."}
+     {:text "Implemented the internal document warehousing system."}
+     {:text "Built the front end with Material-UI React components and a responsive layout for desktop and mobile."}]
+    :keywords ["Amazon S3" "CircleCI" "Clojure" "Clojurescript" "Heroku" "Jenkins" "JVM" "PostgreSQL" "Puppeteer" "RabbitMQ" "React" "re-frame" "Salesforce" "Selenium" "Terraform"]
     :supervisor {:name "Jeff Madynski"
                  :links ["https://www.linkedin.com/in/jeff-madynski-50b636"]}}
 
    {:company "Funding Circle"
     :website "https://fundingcircle.com"
     :industry "Fintech"
-    :location "San Francisco/Hybrid"
+    :location "San Francisco / Hybrid"
     :position "Senior Software Developer"
     :start "Feb 2016"
     :end "Nov 2018"
-    :highlights [[:p (str "Funding Circle is a peer-to-peer lending platform.")]
-                 [:ul
-                  [:li [:p (str "Built a web portal for FinOps teams for transaction tracking, "
-                                "deposit monitoring, reconciliation management, etc., "
-                                "while safeguarding net capital compliance.")]
-                   [:p (str "Clojurescript-based portal, initially crafted with Om.next, "
-                            "later refactored for Re-frame. "
-                            "Set of Clojure APIs on the backend. "
-                            "Materialized views in Postgres with data "
-                            "ingested from Kafka clusters.")]
-                   [:p (str "Introduced innovative ideas on the front end, such as "
-                            "compartmentalization of UI elements into individual blocks: "
-                            "specs, styles, and render functions, essentially transforming them "
-                            "into highly versatile \"Lego pieces.\"  ")]]
-                  [:li "Organized, hosted and supervised local meetups."]
-                  [:li (str "Several \"Employee of the month\" nominations, "
-                            "Multiple \"Best team\" awards.")]]]
-    :keywords [:clojure
-               :clojurescript
-               :mesos
-               :circleci
-               :docker
-               :honeysql
-               :jvm
-               :kafka
-               :om.next
-               :re-frame
-               :react
-               :rethinkdb
-               :ruby
-               :ruby_on_rails]
+    :about "Peer-to-peer lending platform."
+    :highlights
+    [{:resume? true
+      :text "Built the FinOps portal for transaction tracking, deposit monitoring and reconciliation under net-capital rules: Clojurescript front end, Clojure APIs, Postgres views fed from Kafka."}
+     {:text "Introduced a UI component pattern - spec, style and render function per block - reused across the portal; organized and hosted local meetups."}
+     {:text "Wrote the portal first in Om Next and later refactored it to re-frame."}
+     {:text "Several Employee of the Month nominations and multiple Best Team awards."}]
+    :keywords ["CircleCI" "Clojure" "Clojurescript" "Docker" "HoneySQL" "JVM" "Kafka" "Mesos" "Om Next" "PostgreSQL" "React" "re-frame" "RethinkDB" "Ruby" "Ruby on Rails"]
     :supervisor {:name "Charles Reese"
                  :links ["https://www.linkedin.com/in/charlespreese"]}}
 
@@ -263,24 +164,12 @@
     :position "Lead Frontend Developer"
     :start "Apr 2015"
     :end "Feb 2016"
-    :highlights [[:p (str "Mobitor was a startup specializing in Medical Equipment Logistics. ")]
-                 [:p (str "Implemented a web portal for managing medical devices - "
-                          "orthopedic and spine surgery implants, "
-                          "and supplemental equipment. ")]
-                 [:p (str "Used Angular, paired with a Node backend, "
-                          "which communicated with a .NET API in C# and MS SQL Server.")]]
-    :keywords [:angular
-               :babel.js
-               :bower
-               :coffeescript
-               :couchbase
-               :docker
-               :gulp.js
-               :karma
-               :node.js
-               :postcss
-               :protractor
-               :rx.js]
+    :about "Startup in medical equipment logistics."
+    :brief "Angular and Node portal for managing surgical implants and equipment."
+    :highlights
+    [{:text "Implemented a web portal for managing medical devices - orthopedic and spine surgery implants, and supplemental equipment."}
+     {:text "Used Angular with a Node backend that talked to a .NET API in C# and MS SQL Server."}]
+    :keywords ["Angular" "Babel" "Bower" "CoffeeScript" "Couchbase" "Docker" "Gulp" "Karma" "Node.js" "PostCSS" "Protractor" "RxJS"]
     :supervisor {:name "Anton Vyshnyak"
                  :links []}}
 
@@ -291,149 +180,107 @@
     :position "Lead Frontend Developer"
     :start "May 2014"
     :end "Apr 2015"
-    :highlights [[:p (str "Invitae specializes in diagnostic DNA sequencing.")]
-                 [:p (str "Designed and implemented an asset tracking/dashboard web app "
-                          "with various charts, graphs, and spreadsheets. "
-                          "Angular-based, written in Coffeescript and "
-                          "supported by a Django, Python backend.")]]
-    :keywords [:angular
-               :browserify
-               :coffeescript
-               :d3.js
-               :django
-               :elasticsearch
-               :gulp
-               :karma
-               :node.js
-               :protractor
-               :python
-               :ramda.js
-               :rxjs
-               :stylus-css]
+    :about "Diagnostic DNA sequencing."
+    :brief "Angular and D3 dashboards for asset tracking on a Django backend."
+    :highlights
+    [{:text "Designed and implemented an asset tracking and dashboard web app with charts, graphs and spreadsheets: Angular in CoffeeScript on a Django and Python backend."}]
+    :keywords ["Angular" "Browserify" "CoffeeScript" "D3.js" "Django" "Elasticsearch" "Gulp" "Karma" "Node.js" "Protractor" "Python" "Ramda" "RxJS" "Stylus"]
     :supervisor {:name "Alex Furman"
                  :links ["https://www.linkedin.com/in/alexfurman"]}}
 
    {:company "Vevo"
     :website "http://www.vevo.com"
     :industry "Video hosting"
-    :location "New York City/San Francisco"
+    :location "New York City / San Francisco"
     :position "Senior Software Developer"
     :start "Jan 2012"
     :end "May 2014"
-    :highlights [[:p (str "Vevo is the World's Leading Music Video Network.")]
-                 [:ul
-                  [:li
-                   [:p (str "Designed and implemented a cloud-based, task-driven, concurrent, "
-                            "and scalable video encoding system.")]
-                   [:p (str "Redesigned the entire system from scratch, making it vastly more efficient. "
-                            "Benchmarks showed a ten-fold increase in efficiency. ")]]
-                  [:li (str "Led a group of developers in re-building Admin Web Site for partners and "
-                            "internal use. ASP.net, Angular.js. ")]
-                  [:li (str "Implemented Chromecast integration for Google's partner pilot program, "
-                            "placing Vevo among the very first Chromecast-compatible apps in the world.")]
-                  [:li "Built the very first Apple TV Vevo App."]
-                  [:li "Played major part in redesigning vevo.com."]]]
-    :keywords ["c#"
-               "f#"
-               :angular
-               :asp.net
-               :coffeescript
-               :dynamo_db
-               :javascript
-               :ms_sql_server
-               :node.js
-               :s3
-               :sqs
-               :typescript]
+    :about "Music video network."
+    :brief "Redesigned the cloud video-encoding system for a 10x efficiency gain; shipped Vevo's first Apple TV app and one of the first Chromecast integrations."
+    :highlights
+    [{:text "Designed and implemented a cloud-based, task-driven, concurrent and scalable video encoding system. A redesign from scratch made it ten times more efficient in benchmarks."}
+     {:text "Led a group of developers in rebuilding the admin web site for partners and internal use (ASP.NET, Angular.js)."}
+     {:text "Implemented the Chromecast integration for Google's partner pilot program, which placed Vevo among the very first Chromecast-compatible apps."}
+     {:text "Built the first Apple TV Vevo app."}
+     {:text "Played a major part in redesigning vevo.com."}]
+    :keywords ["Amazon S3" "Amazon SQS" "Angular" "ASP.NET" "C#" "CoffeeScript" "DynamoDB" "F#" "Javascript" "Node.js" "SQL Server" "Typescript"]
     :supervisor {:name "Argam DerHartunian"
                  :links ["https://www.linkedin.com/in/argamderhartunian"]}}
 
-   #_{:company "Bunk1.com"
-      :website "https://www.bunk1.com"
-      :industry "Web services"
-      :location "New York City"
-      :position "Frontend Developer"
-      :start "2011"
-      :end "2011"
-      :highlights [[:p (str "Bunk1 helps parents stay in touch with kids in summer camps.")]
-                   [:ul
-                    [:li (str "Designed an aesthetically pleasing and functional calendar widget for the web "
-                              "application (ASP.net, jquery).")]
-                    [:li (str "Developed an iOS App on Xamarin stack.")]]]
-      :keywords ["c#"
-                 :asp.net
-                 :backbone
-                 :javascript
-                 :jquery
-                 :objective-c
-                 :xamarin_tools]
-      :supervisor {:name "Eric Natale"
-                   :links []}}
+   {:company "Bunk1.com"
+    :website "https://www.bunk1.com"
+    :industry "Web services"
+    :location "New York City"
+    :position "Frontend Developer"
+    :start "2011"
+    :end "2011"
+    :about "Bunk1 helps parents stay in touch with kids in summer camps."
+    :highlights
+    [{:text "Designed a calendar widget for the web application (ASP.NET, jQuery)."}
+     {:text "Developed an iOS app on the Xamarin stack."}]
+    :keywords ["ASP.NET" "Backbone.js" "C#" "Javascript" "jQuery" "Objective-C" "Xamarin"]
+    :supervisor {:name "Eric Natale"
+                 :links []}}
 
-   #_{:company "USeDirect"
-      :website "https://www.usedirect.com"
-      :industry "Integrator"
-      :location "Roslyn Heights, NY"
-      :position "Application Developer"
-      :start "2010"
-      :end "2010"
-      :highlights [[:p "Is a Software Integrator."]
-                   [:p "I have worked on Microsoft Dynamics desktop UI shell (WPF, C#)."]]
-      :keywords ["c#" :ms_sql_server :wpf]}
+   {:company "USeDirect"
+    :website "https://www.usedirect.com"
+    :industry "Integrator"
+    :location "Roslyn Heights, NY"
+    :position "Application Developer"
+    :start "2010"
+    :end "2010"
+    :about "Software integrator."
+    :highlights
+    [{:text "Worked on a Microsoft Dynamics desktop UI shell (WPF, C#)."}]
+    :keywords ["C#" "SQL Server" "WPF"]}
 
-   #_{:company "Freelance"
-      :website nil
-      :industry nil
-      :location "New York City"
-      :position "Freelance Programmer"
-      :start "2009"
-      :end "2009"
-      :highlights [[:ul
-                    [:li (str "High-frequency trading app for Dimension Capital - fast, responsive, secure "
-                              "automated decision-making tool for trading. ")]
-                    [:li "QA automation for RI Communications Group."]
-                    [:li "Various web projects (Wordpress, PHP, Javascript)."]]]
-      :keywords ["c#" :javascript :php :wordpress]}]}
+   {:company "Self-employed"
+    :location "New York City"
+    :position "Freelance Programmer"
+    :start "2009"
+    :end "2009"
+    :highlights
+    [{:text "Built a high-frequency trading app for Dimension Capital: a fast, responsive, secure automated decision-making tool for trading."}
+     {:text "QA automation for RI Communications Group."}
+     {:text "Various web projects (WordPress, PHP, Javascript)."}]
+    :keywords ["C#" "Javascript" "PHP" "WordPress"]}]}
 
  :projects
- {:title "Personal projects"
+ {:title "Selected Projects"
   :note "brief selection, not a comprehensive list - rest is on github.com/agzam"
   :content
-  [{:name "Custom LLM tooling"
-    :link "https://github.com/agzam/death-contraptions"
-    :description (str "General AI harness: custom MCPs: "
-                      "(Emacs eval, JXA browser, k8s, Kitty, Slack, Splunk, "
-                      "org-roam with semantic search over notes with custom embeddings) plus a "
-                      "setup script that propagates config to Claude Code, ECA, "
-                      "Claude Desktop, and gptel.")}
-   {:name "Spacehammer"
+  [{:name "Spacehammer"
     :link "https://github.com/agzam/spacehammer"
-    :description (str "Popular Modal keyboard toolkit.")}
-   {:name "wiktionary-bro.el"
-    :link "https://github.com/agzam/wiktionary-bro.el"
-    :description (str "Prominent etymology lookup tool.")}
+    :description "Modal keyboard toolkit for macOS, built on Hammerspoon and Fennel. 651 GitHub stars."
+    :brief "modal keyboard toolkit for macOS, 651 GitHub stars."}
+   {:name "LLM agent harness"
+    :description "13 MCP servers (Emacs eval, browser automation, Kubernetes, Kitty, Slack, Splunk, org-roam notes with semantic search over custom embeddings) and 12 skills, plus a setup script that propagates the configuration to Claude Code, ECA, Claude Desktop and gptel. Private repository."
+    :brief "13 MCP servers and 12 skills for Claude Code, ECA and gptel (private repository)."}
    {:name "mw-thesaurus.el"
     :link "https://github.com/agzam/mw-thesaurus.el"
-    :description (str "Merriam-Webster Thesaurus.")}
+    :description "Merriam-Webster thesaurus client for Emacs. 116 GitHub stars."}
    {:name "browser-hist.el"
     :link "https://github.com/agzam/browser-hist.el"
-    :description (str "Browser history search. "
-                      "Opens up possibilities for automating tasks "
-                      "like retrieving every URL from a page.")}
-   {:name "consult-hn"
-    :link "https://github.com/agzam/consult-hn"
-    :description "Hackernews search."}
-   {:name "el slacko"
-    :link "https://github.com/agzam/slacko.el"
-    :description "Slack search and more."}
+    :description "Browser history search for Emacs, a base for automating tasks such as retrieving every URL from a page. 56 GitHub stars."}
    {:name "mxp - Emacs Piper"
     :link "https://github.com/agzam/mxp"
-    :description "Shell script for piping in and out of Emacs buffers"}]}
+    :description "Shell script for piping in and out of Emacs buffers. 40 GitHub stars."}
+   {:name "wiktionary-bro.el"
+    :link "https://github.com/agzam/wiktionary-bro.el"
+    :description "Etymology lookup tool for Emacs."}
+   {:name "consult-hn"
+    :link "https://github.com/agzam/consult-hn"
+    :description "Hacker News search for Emacs."}
+   {:name "el slacko"
+    :link "https://github.com/agzam/slacko.el"
+    :description "Slack search and more, for Emacs."}]}
 
- :education {:title "Education"
-             :content [{:institution "Tashkent University of Information Technologies."
-                        :website "https://tuit.uz/en"
-                        :area "Engineering"
-                        :study-type "Bachelor"
-                        :start 1994
-                        :end 1998}]}}
+ :education
+ {:title "Education"
+  :content [{:institution "Tashkent University of Information Technologies"
+             :website "https://tuit.uz/en"
+             :area "Engineering"
+             :study-type "Bachelor"
+             :start 1994
+             :end 1998}]
+  :training [{:name "SANS SEC504 training - Hacker Tools, Techniques, and Incident Handling"}]}}

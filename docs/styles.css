@@ -48,11 +48,6 @@ h2 {
   color: #bcab84;
 }
 
-.hidden-label {
-  font-size: 0.1px;
-  line-height: 0.1px;
-}
-
 .pdf-link {
   position: absolute;
   top: 1.5rem;
@@ -323,11 +318,6 @@ h2 {
     margin: 10mm;
   }
   
-  body .simple-format {
-    font-size: 16pt;
-    transform-origin: top left;
-  }
-  
   body .header {
     margin-top: 0.5rem;
   }
@@ -434,37 +424,4 @@ h2 {
     font-size: 1.8rem;
   }
 
-}
-
-.simple-format ul.experience .company {
-  display: block;
-}
-
-.simple-format ul.experience .company .summary {
-  display: flex;
-  justify-content: space-between;
-  font-size: 1.5rem;
-}
-
-.simple-format ul.experience .company .summary .name {
-  display: inline-block;
-  font-size: 1.5rem;
-}
-
-.simple-format ul.experience .company .summary .role {
-  display: inline-block;
-  margin-left: 1rem;
-}
-
-.simple-format ul.experience .company .summary .interval {
-  display: inline-block;
-}
-
-.simple-format ul.experience .details {
-  display: block;
-}
-
-.simple-format ul.experience .details ul {
-  list-style: disc;
-  padding-left: 1rem;
 }

@@ -2,7 +2,7 @@ plain-text version for automated parsers, for a human-readable, visit:
 https://agzam.github.io/resume
 
 Name: Ag Ibragimov
-Title: Experienced Software Developer. Senior Fullstack engineer.
+Title: Senior Software Engineer - Full-Stack Generalist
 Email: agzam.ibragimov@gmail.com
 LinkedIn: https://www.linkedin.com/in/agzam
 GitHub: https://github.com/agzam
@@ -11,109 +11,98 @@ State: TX
 Zipcode: 75068
 
 # Summary:
-True generalist. 20+ years across  web, mobile, cloud and LLM agent systems.
- Cybersecurity, Fintech, Bioinformatics, Video and Data Processing.
- Strong remote collaborator; Toolsmith and automation addict.
+Full-stack generalist, 20+ years of shipping production software: Clojure/JVM and Python services, Clojurescript/React front ends, AWS and Kubernetes. Currently building data-integration pipelines at Qlik and LLM agent tooling (13 MCP servers, autonomous review and test workflows). Domains: cybersecurity, fintech, data integration, genomics, video.
+
+# Skills:
+Languages: Clojure, Clojurescript, Python, Typescript, Javascript, Java, C#, SQL, Bash
+Back end and cloud: PostgreSQL, MySQL, Elasticsearch, Kafka, RabbitMQ, GraphQL, AWS, Kubernetes, Docker, Terraform, GitHub Actions, Prometheus, Grafana
+Front end and testing: React, re-frame, Next.js, Angular, D3.js, Playwright, Cypress
+AI tooling: Claude, MCP servers, agent workflows, embeddings, Ollama
 
 # Work history:
 ---
-Company: Qlik/Stitchdata
+Company: Qlik (Stitch)
 Job Title: Senior Software Developer
 Location: Remote
 From: 07/2024
-Skills: aws, claude, clojure, copilot, docker, github_actions, javascript, jvm, k8s, mcp, mysql, playwright, postgres, prometheus, python
+To: Present
+Skills: AWS, Claude, Clojure, Docker, GitHub Actions, GitHub Copilot, Java, Javascript, JVM, Kubernetes, MCP, MySQL, Playwright, PostgreSQL, Prometheus, Python, Terraform
 Description:
-- Key role in implementing QCDI project - Qlik Cloud Data Integration
-- Autonomous agentic automation workflows - PR-review assistance; E2E Testing; Metrics monitoring.
-- Streamlined a bunch of GHAs for performance. 
-- Prometheus/Grafana metrics.
-- Fixed multiple vulnerabilities, including a critical token-auth flaw undetected for months.
+- Shipped 200+ PRs across 50 repositories (Clojure, Python, Java, Singer connectors, Terraform) and reviewed 380 more.
+- Built per-dataset status and error reporting for Qlik Cloud Data Integration: one event contract across 5 services, so each failed dataset carries its own error message.
+- Audited the extraction path and shipped 14 fixes: connection-pool tuning in 3 JVM services (checkout timeout 60 s to 10 s), an O(n²) catalog build, per-batch linear lookups, temp-file leaks, retries with backoff, missing S3 and Solace timeouts.
+- Built LLM agent workflows that teammates have since picked up: PR review, end-to-end checks of the Qlik Cloud UI against Kubernetes and Splunk signals, a draft investigation for each new ticket.
 ---
 Company: Command Zero
 Job Title: Senior Software Developer
-Location: Austin,TX/Remote
+Location: Austin, TX / Remote
 From: 10/2023
 To: 01/2024
-Skills: clojure, cockroachdb, jvm, aws, polylith
+Skills: AWS, Clojure, CockroachDB, Grafana, JVM, Polylith, Prometheus
 Description:
-- CockroachDB-driven backend enhancements.
-- Integrated various metrics into Prometheus/Grafana.
-- Polylith-based architectural redesign.
+- Restructured the Clojure backend into Polylith components, added Prometheus/Grafana metrics, and extended the CockroachDB-backed services.
 ---
 Company: Cisco
 Job Title: Senior Software Developer
-Location: San Jose,CA/Remote
+Location: San Jose, CA / Remote
 From: 06/2020
 To: 10/2023
-Skills: clojure, clojurescript, react, re-frame, elasticsearch, aws, cypress.io, docker, github_actions, graphql, jvm, next.js, node.js
+Skills: AWS, Clojure, Clojurescript, Cypress, Docker, Elasticsearch, GitHub Actions, GraphQL, JVM, Next.js, Node.js, React, re-frame
 Description:
-- CTIA and CTIM - Cisco Threat Intelligence API and the model; project IROH - Incident Response Orchestration Hub.
-- Elasticsearch performance improvements;  Third party service integrations, e.g., Palo Alto Cortex and Cybereason.
-- Built Cisco TAC portal, dropping number of incident escalations by nearly 50%.
-- Designed, prototyped and developed high complexity management tool for the docs team.
-- Annual hackathon participation with a unique and unconventional project. Nominated as a finalist among just a few, out of 300+ other submissions.
-- SANS SEC504 certification - "Hacker Tools, Techniques, and Incident Handling."
+- Extended the open-source Cisco Threat Intelligence API and data model with 61 merged PRs (threatgrid/ctia, ctim): 4 asset entity types across schema, REST, GraphQL and bulk routes, plus a rework of full-text search on Elasticsearch.
+- Designed and built a WYSIWYG documentation editor with live preview and diffs, replacing the Markdown-in-JSON that the docs team hand-edited and pushed through PATCH routes.
+- Built the Technical Assistance Center support portal, which cut incident escalations by nearly 50%.
 ---
 Company: Dividend Finance
 Job Title: Senior Software Developer
-Location: San Francisco/Hybrid
+Location: San Francisco / Hybrid
 From: 11/2018
 To: 05/2020
-Skills: clojure, clojurescript, jvm, re-frame, circleci, heroku, jenkins, postgresql, puppeteer, rabbitmq, react, s3, salesforce, selenium, terraform
+Skills: Amazon S3, CircleCI, Clojure, Clojurescript, Heroku, Jenkins, JVM, PostgreSQL, Puppeteer, RabbitMQ, React, re-frame, Salesforce, Selenium, Terraform
 Description:
-Developed web portal for homeowners and solar installers with a comprehensive API for partners, financial institutions, and solar equipment firms.
- Clojure-driven API, loosely based on Luminus, with SFDC and Postgres as the systems of record.
- Clojurescript (Re-frame) frontend with Material-UI React Components. Responsive design aimed for both desktop and mobile.
- - Built a refined and revised web-portal.
-- Created an audit log system from scratch.
-- Key role in launching new partnership program with multiple capital providers like Keybank.
-- Implemented internal document warehousing system.
-- Vastly improved testing practices and test coverage. Forged E2E testing framework from scratch.
+- Built the loan portal for homeowners and solar installers and its partner API: Clojure services over Salesforce and Postgres, Clojurescript/re-frame front end.
+- Wrote the audit-log system and the end-to-end test framework from scratch, and helped launch the capital-provider program with banks such as KeyBank.
 ---
 Company: Funding Circle
 Job Title: Senior Software Developer
-Location: San Francisco/Hybrid
+Location: San Francisco / Hybrid
 From: 02/2016
 To: 11/2018
-Skills: clojure, clojurescript, mesos, circleci, docker, honeysql, jvm, kafka, om.next, re-frame, react, rethinkdb, ruby, ruby_on_rails
+Skills: CircleCI, Clojure, Clojurescript, Docker, HoneySQL, JVM, Kafka, Mesos, Om Next, PostgreSQL, React, re-frame, RethinkDB, Ruby, Ruby on Rails
 Description:
-- Built a web portal for FinOps teams for transaction tracking, deposit monitoring, reconciliation management, etc., while safeguarding net capital compliance.
- Clojurescript-based portal, initially crafted with Om.next, later refactored for Re-frame. Set of Clojure APIs on the backend. Materialized views in Postgres with data ingested from Kafka clusters.
- Introduced innovative ideas on the front end, such as compartmentalization of UI elements into individual blocks: specs, styles, and render functions, essentially transforming them into highly versatile "Lego pieces."  
-
-- Organized, hosted and supervised local meetups.
-- Several "Employee of the month" nominations, Multiple "Best team" awards.
+- Built the FinOps portal for transaction tracking, deposit monitoring and reconciliation under net-capital rules: Clojurescript front end, Clojure APIs, Postgres views fed from Kafka.
 ---
 Company: Mobitor
 Job Title: Lead Frontend Developer
 Location: Walnut Creek, CA
 From: 04/2015
 To: 02/2016
-Skills: angular, babel.js, bower, coffeescript, couchbase, docker, gulp.js, karma, node.js, postcss, protractor, rx.js
+Skills: Angular, Babel, Bower, CoffeeScript, Couchbase, Docker, Gulp, Karma, Node.js, PostCSS, Protractor, RxJS
 Description:
-Implemented a web portal for managing medical devices - orthopedic and spine surgery implants, and supplemental equipment. 
- Used Angular, paired with a Node backend, which communicated with a .NET API in C# and MS SQL Server.
+- Angular and Node portal for managing surgical implants and equipment.
 ---
 Company: Invitae
 Job Title: Lead Frontend Developer
 Location: San Francisco
 From: 05/2014
 To: 04/2015
-Skills: angular, browserify, coffeescript, d3.js, django, elasticsearch, gulp, karma, node.js, protractor, python, ramda.js, rxjs, stylus-css
+Skills: Angular, Browserify, CoffeeScript, D3.js, Django, Elasticsearch, Gulp, Karma, Node.js, Protractor, Python, Ramda, RxJS, Stylus
 Description:
-Designed and implemented an asset tracking/dashboard web app with various charts, graphs, and spreadsheets. Angular-based, written in Coffeescript and supported by a Django, Python backend.
+- Angular and D3 dashboards for asset tracking on a Django backend.
 ---
 Company: Vevo
 Job Title: Senior Software Developer
-Location: New York City/San Francisco
+Location: New York City / San Francisco
 From: 01/2012
 To: 05/2014
-Skills: c#, f#, angular, asp.net, coffeescript, dynamo_db, javascript, ms_sql_server, node.js, s3, sqs, typescript
+Skills: Amazon S3, Amazon SQS, Angular, ASP.NET, C#, CoffeeScript, DynamoDB, F#, Javascript, Node.js, SQL Server, Typescript
 Description:
-- Designed and implemented a cloud-based, task-driven, concurrent, and scalable video encoding system.
- Redesigned the entire system from scratch, making it vastly more efficient. Benchmarks showed a ten-fold increase in efficiency. 
+- Redesigned the cloud video-encoding system for a 10x efficiency gain; shipped Vevo's first Apple TV app and one of the first Chromecast integrations.
 
-- Led a group of developers in re-building Admin Web Site for partners and internal use. ASP.net, Angular.js. 
-- Implemented Chromecast integration for Google's partner pilot program, placing Vevo among the very first Chromecast-compatible apps in the world.
-- Built the very first Apple TV Vevo App.
-- Played major part in redesigning vevo.com.
+# Projects:
+- Spacehammer: modal keyboard toolkit for macOS, 651 GitHub stars. https://github.com/agzam/spacehammer
+- LLM agent harness: 13 MCP servers and 12 skills for Claude Code, ECA and gptel (private repository).
+
+# Education:
+- Bachelor of Engineering, Tashkent University of Information Technologies
+- SANS SEC504 training - Hacker Tools, Techniques, and Incident Handling
