@@ -1,8 +1,8 @@
 (ns resume.pdf-picker)
 
 ;; A <details> element stays open until its summary is clicked again.
-;; Close it on every other click, a menu choice included, so the page
-;; comes back from a PDF with the menu shut; close it on Escape too.
+;; Close it on every other click, a menu choice included, so this tab
+;; shows the menu shut once the PDF opens in its own tab; close it on Escape too.
 (let [picker (js/document.querySelector ".pdf-picker")]
   (js/document.addEventListener
    "click"

@@ -57,8 +57,8 @@
     (testing "the PDF icon opens a picker of both documents"
       (is (ordered? index ["<details class=\"pdf-picker\">"
                            "<summary>" "img/pdf-icon.svg" "</summary>"
-                           "<a href=\"resume.pdf\">Resume</a>"
-                           "<a href=\"cv.pdf\">Full CV</a>"
+                           "<a href=\"resume.pdf\" target=\"_blank\" rel=\"noopener\">Resume</a>"
+                           "<a href=\"cv.pdf\" target=\"_blank\" rel=\"noopener\">Full CV</a>"
                            "</details>"])))
     (testing "the compiled script that closes the picker follows it, unescaped"
       (is (ordered? index ["</details>" "<script type=\"module\">"
