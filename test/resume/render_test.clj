@@ -52,6 +52,12 @@
       (testing file
         (is (not (str/includes? content "comprehensive list")))))))
 
+(deftest new-tab-test
+  (let [index (get outputs "index.html")]
+    (testing "every link on the web page opens in a new tab"
+      (is (ordered? index ["<head>" "<base target=\"_blank\">" "</head>"]))
+      (is (not (re-find #"<a [^>]*target=" index))))))
+
 (def ^:private sans-url
   "https://www.sans.org/cyber-security-courses/hacker-techniques-incident-handling")
 
@@ -70,8 +76,8 @@
     (testing "the PDF icon opens a picker of both documents"
       (is (ordered? index ["<details class=\"pdf-picker\">"
                            "<summary>" "img/pdf-icon.svg" "</summary>"
-                           "<a href=\"resume.pdf\" target=\"_blank\" rel=\"noopener\">Resume</a>"
-                           "<a href=\"cv.pdf\" target=\"_blank\" rel=\"noopener\">Full CV</a>"
+                           "<a href=\"resume.pdf\">Resume</a>"
+                           "<a href=\"cv.pdf\">Full CV</a>"
                            "</details>"])))
     (testing "the compiled script that closes the picker follows it, unescaped"
       (is (ordered? index ["</details>" "<script type=\"module\">"

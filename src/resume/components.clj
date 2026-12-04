@@ -21,8 +21,8 @@
   [:details.pdf-picker
    [:summary [:img {:src "img/pdf-icon.svg" :alt "PDF"}]]
    [:ul
-    [:li [:a {:href "resume.pdf" :target "_blank" :rel "noopener"} "Resume"]]
-    [:li [:a {:href "cv.pdf" :target "_blank" :rel "noopener"} "Full CV"]]]])
+    [:li [:a {:href "resume.pdf"} "Resume"]]
+    [:li [:a {:href "cv.pdf"} "Full CV"]]]])
 
 (defn pdf-picker-script
   "Return the picker's ClojureScript, compiled by Squint, as an inline module."

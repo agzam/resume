@@ -89,6 +89,7 @@
   (html/html5
    [:head
     (c/metas view)
+    [:base {:target "_blank"}]
     (html/include-css "styles.css")
     (html/include-css "https://fonts.googleapis.com/css?family=Maven%20Pro")
     [:title (str (:name basics) ". " (:headline basics))]]
