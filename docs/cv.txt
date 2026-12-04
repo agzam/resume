@@ -165,4 +165,4 @@ Jobs before 2009 are not listed. Earlier projects include a system for an air ca
 
 # Education:
 - Bachelor of Engineering, Tashkent University of Information Technologies
-- SANS SEC504 training - Hacker Tools, Techniques, and Incident Handling
+- SANS SEC504 training - Hacker Tools, Techniques, and Incident Handling https://www.sans.org/cyber-security-courses/hacker-techniques-incident-handling

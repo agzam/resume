@@ -67,8 +67,9 @@
    [:ul.education
     (for [{:keys [study-type area institution]} content]
       [:li (str study-type " of " area ", " institution)])
-    (for [{:keys [note] :as course} training]
-      [:li (:name course) (when note (str " (" note ")"))])]])
+    (for [{:keys [link note] :as course} training]
+      [:li (if link [:a {:href link} (:name course)] (:name course))
+       (when note (str " (" note ")"))])]])
 
 (defn render
   "Render VIEW, built by `resume.view/view`, as a self-contained HTML page."

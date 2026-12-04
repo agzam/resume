@@ -106,4 +106,4 @@ Description:
 
 # Education:
 - Bachelor of Engineering, Tashkent University of Information Technologies
-- SANS SEC504 training - Hacker Tools, Techniques, and Incident Handling
+- SANS SEC504 training - Hacker Tools, Techniques, and Incident Handling https://www.sans.org/cyber-security-courses/hacker-techniques-incident-handling

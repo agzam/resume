@@ -46,7 +46,11 @@
                             (mapcat role-parts (:roles work))
                             [(:title projects) (:title education)])]
           (is (nil? (first-missing text parts)))
-          (is (not (re-find #"company address:|role:|keywords:" text))))))
+          (is (not (re-find #"company address:|role:|keywords:" text)))
+          (testing "links survive into the PDF"
+            (is (str/includes? (:out (p/shell {:out :string} "pdfinfo" "-url"
+                                              (str (fs/path dir (str (name variant) ".pdf")))))
+                               "https://www.sans.org/cyber-security-courses/hacker-techniques-incident-handling"))))))
     (testing "Education never sits alone on the CV's last page"
       (let [cv (str (fs/path dir "cv.pdf"))
             n (str (pdf/page-count cv))

@@ -62,10 +62,10 @@
         [:li
          [:p (str study-type " of " area)]
          [:p.institution [:a {:href website} institution]]])
-      (for [{:keys [note] :as course} training]
+      (for [{:keys [link note] :as course} training]
         [:li
-         [:p (:name course)]
-         [:p.institution note]])]]))
+         [:p (if link [:a {:href link} (:name course)] (:name course))]
+         (when note [:p.institution note])])]]))
 
 (defn- updated
   "Render the 'last updated' footer date."

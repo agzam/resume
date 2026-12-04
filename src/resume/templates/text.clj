@@ -72,5 +72,6 @@
              (concat
               (for [{:keys [study-type area institution]} (:content education)]
                 (str "- " study-type " of " area ", " institution))
-              (for [{:keys [note] :as course} (:training education)]
-                (str "- " (:name course) (when note (str " (" note ")"))))))]))
+              (for [{:keys [link note] :as course} (:training education)]
+                (str "- " (:name course) (when note (str " (" note ")"))
+                     (when link (str " " link))))))]))

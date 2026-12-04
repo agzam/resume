@@ -52,6 +52,19 @@
       (testing file
         (is (not (str/includes? content "comprehensive list")))))))
 
+(def ^:private sans-url
+  "https://www.sans.org/cyber-security-courses/hacker-techniques-incident-handling")
+
+(deftest training-link-test
+  (testing "the SEC504 line links to the course"
+    (doseq [file ["index.html" "cv.html" "resume.html"]]
+      (testing file
+        (is (str/includes? (get outputs file)
+                           (str "<a href=\"" sans-url "\">SANS SEC504 training")))))
+    (doseq [file ["cv.txt" "resume.txt"]]
+      (testing file
+        (is (str/includes? (get outputs file) sans-url))))))
+
 (deftest pdf-picker-test
   (let [index (get outputs "index.html")]
     (testing "the PDF icon opens a picker of both documents"
